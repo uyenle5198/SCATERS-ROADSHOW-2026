@@ -1,0 +1,2238 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scaters | Raptor Roadshow 2026 - Spain Heritage Tour</title>
+   
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  
+    <!-- Icons & Tailwind -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        scater: {
+                            // HUNTING THEME PALETTE
+                            bg: '#050505',      // Deep Black
+                            bgDark: '#000000',  // Pitch Black
+                            bgGray: '#0A0A0A',  // Very Dark Grey
+                            card: '#111111',    // Card Background
+                            gold: '#D4AF37',    // Trophy Gold
+                            goldHover: '#B4912F',
+                            silver: '#94A3B8',  // Steel
+                            muted: '#475569',   // Darker Muted
+                            teal: '#2DD4BF',    // Energy Cyan
+                            neonGreen: '#39FF14', // Night Vision Green
+                       }
+                   },
+                   fontFamily: {
+                       sans: ['Inter', 'sans-serif'],
+                       display: ['Anton', 'sans-serif'],
+                       serif: ['Playfair Display', 'serif'],
+                   }
+               }
+           }
+       }
+    </script>
+
+    <style>
+        body { background-color: #050505; color: #E2E8F0; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        h1, h2, h3, h4 { font-family: 'Anton', sans-serif; text-transform: uppercase; letter-spacing: 0.04em; }
+        .subtitle { font-family: 'Playfair Display', serif; font-style: italic; }
+       
+        .view-hidden { display: none !important; }
+        .fade-in { animation: fadeIn 0.5s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .raptor-title-luxury {
+            background: linear-gradient(to right, #71717a 0%, #f4f4f5 25%, #a1a1aa 50%, #f4f4f5 75%, #71717a 100%);
+            background-size: 200% auto; background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            animation: liquidSilver 4s linear infinite; filter: drop-shadow(0 0 10px rgba(148, 163, 184, 0.4));
+        }
+        @keyframes liquidSilver { to { background-position: 200% center; } }
+
+        .raptor-title-purple {
+            background: linear-gradient(to right, #8b5cf6 0%, #d8b4fe 25%, #a855f7 50%, #d8b4fe 75%, #8b5cf6 100%);
+            background-size: 200% auto; background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            animation: liquidPurple 4s linear infinite; filter: drop-shadow(0 0 10px rgba(139, 92, 246, 0.4));
+        }
+        @keyframes liquidPurple { to { background-position: 200% center; } }
+
+        .hero-title-spark {
+            background: linear-gradient(to right, #0A1128 20%, #D4AF37 40%, #FFF8DC 50%, #D4AF37 60%, #0A1128 80%);
+            background-size: 200% auto; background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            animation: sparkShine 6s linear infinite; text-shadow: 0px 0px 0px rgba(255,255,255,0);
+        }
+        @keyframes sparkShine { 0% { background-position: 0% center; } 100% { background-position: 200% center; } }
+
+        .marquee-wrapper { background: #D4AF37; padding: 15px 0; overflow: hidden; white-space: nowrap; border-top: 2px solid #000; border-bottom: 2px solid #000; color: #000; }
+        .marquee-content { display: inline-block; animation: marquee-scroll 20s linear infinite; font-family: 'Anton', sans-serif; font-size: 18px; text-transform: uppercase; font-weight: bold; }
+        @keyframes marquee-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+        .heritage-card { background: #0D162D; border: 1px solid rgba(212, 175, 55, 0.2); transition: all 0.3s ease; position: relative; overflow: hidden; }
+        .heritage-card:hover { border-color: #D4AF37; transform: translateY(-10px); box-shadow: 0 30px 60px rgba(0,0,0,0.5); }
+        .deck-shadow { filter: drop-shadow(0 25px 25px rgba(0,0,0,0.5)); transition: transform 1.5s cubic-bezier(0.22, 1, 0.36, 1); transform: rotate(0deg); }
+        .heritage-card:hover .deck-shadow { transform: scale(1.08) rotate(2deg); }
+
+        .reveal-deck {
+            opacity: 0;
+            transform: translateX(-60px) translateY(40px) rotate(-12deg);
+            transition: all 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal-deck.is-visible {
+            opacity: 1;
+            transform: translateX(0) translateY(0) rotate(0);
+        }
+        .reveal-deck.is-visible .deck-shadow {
+            animation: floating-deck 4s ease-in-out infinite;
+        }
+        @keyframes floating-deck {
+            0%, 100% { transform: translateY(0) rotate(0); }
+            50% { transform: translateY(-15px) rotate(1deg); }
+        }
+       
+        /* 3. STAGE CARDS PARALLAX EFFECT */
+        .event-card-container {
+            perspective: 1000px;
+        }
+        .event-card-premium { 
+            position: relative; height: 480px; border-radius: 8px; overflow: hidden; 
+            background-size: cover; background-position: center; 
+            display: flex; flex-direction: column; justify-content: flex-end; padding: 2.5rem 2rem; 
+            transition: box-shadow 0.3s ease, border-color 0.3s ease; /* Remove transform transition for smooth JS parallax */
+            border: 1px solid rgba(255,255,255,0.05); z-index: 10; 
+            transform-style: preserve-3d;
+        }
+        .event-card-premium:hover { border-color: #8b5cf6; z-index: 20; box-shadow: 0 30px 60px rgba(139, 92, 246, 0.3); }
+        .event-card-premium::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to top, rgba(5, 5, 5, 1) 0%, rgba(5, 5, 5, 0.7) 40%, rgba(5, 5, 5, 0) 100%); border-radius: 8px; transform: translateZ(0px); }
+       
+        .event-card-content {
+            position: relative; z-index: 10;
+            transform: translateZ(50px); /* Pop forward */
+            pointer-events: none; /* Let clicks pass through if needed, though button needs clicks */
+        }
+        /* Ensure button is clickable */
+        .event-card-content button { pointer-events: auto; }
+       
+        .event-bg-layer {
+            position: absolute; inset: -20px; /* Make it larger */
+            background-size: cover; background-position: center;
+            z-index: 0;
+            transition: transform 0.1s ease-out;
+        }
+
+        /* 4. BUTTON EFFECT: SCRATCH MARK GLOW */
+        .btn-scratch {
+            position: relative;
+            background: #1a1a1a;
+            color: #fff;
+            font-family: 'Anton', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            border: none;
+            /* Jagged edges via clip-path */
+            clip-path: polygon(
+                0% 0%, 95% 0%, 100% 5%, 100% 90%, 95% 100%, 5% 100%, 0% 95%, 0% 20%, 
+                2% 25%, 0% 30%
+            );
+            transition: all 0.3s ease;
+        }
+       
+        /* The glowing scratch border simulation */
+        .btn-scratch::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(45deg, #D4AF37, #FDF5E6, #D4AF37);
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+       
+        .btn-scratch:hover {
+            background: #2a2a2a;
+            color: #D4AF37;
+            /* Golden Neon Glow */
+            filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.8)) drop-shadow(0 0 15px rgba(212, 175, 55, 0.4));
+            transform: scale(1.05);
+        }
+        .btn-scratch:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.8);
+        }
+
+        .timeline-wrapper { position: relative; padding: 1rem 0; }
+       
+        .stage-badge {
+            position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+            background: #8b5cf6; border: 1px solid #fff; color: #fff;
+            padding: 4px 18px; font-family: 'Anton', sans-serif; font-size: 11px; 
+            text-transform: uppercase; letter-spacing: 0.15em; z-index: 30;
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.6); border-radius: 4px;
+        }
+
+        .playbook-book {
+            background: #050505;
+            border: 1px solid #8b5cf6;
+            border-radius: 12px;
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        .book-page-split {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 1px;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, rgba(139, 92, 246, 0.3), transparent);
+            z-index: 10;
+        }
+        .book-title-stamp {
+            font-family: 'Anton', sans-serif;
+            transform: rotate(-2deg);
+            display: inline-block;
+            border: 3px solid #8b5cf6;
+            padding: 5px 15px;
+            color: #8b5cf6;
+            text-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
+        }
+        .trick-card-manual {
+            background: rgba(139, 92, 246, 0.05);
+            border: 1px dashed rgba(139, 92, 246, 0.3);
+            transition: all 0.3s ease;
+        }
+        .trick-card-manual:hover {
+            background: rgba(139, 92, 246, 0.1);
+            border-style: solid;
+            border-color: #8b5cf6;
+            transform: scale(1.02);
+        }
+
+        .proof-glow-frame {
+            background: #050505;
+            border: 1px solid #8b5cf6;
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.2);
+            transition: all 0.4s ease;
+        }
+        .testimonial-tag {
+            background: rgba(255,255,255,0.03);
+            border-left: 2px solid #8b5cf6;
+            padding: 1rem;
+            font-style: italic;
+        }
+
+        .stamp-container {
+            position: absolute; width: 100%; height: 100%; top: 0; left: 0; pointer-events: none; z-index: 50;
+        }
+        .stamp-badge {
+            position: absolute; width: 120px; height: 120px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            text-align: center; font-family: 'Anton', sans-serif; font-size: 14px; text-transform: uppercase; line-height: 1; padding: 15px;
+            border: 3px double currentColor; animation: stamp-float 6s ease-in-out infinite; opacity: 0.8;
+        }
+        .stamp-scarcity {
+            top: -40px; right: -20px; color: #ef4444; border-color: #ef4444; transform: rotate(15deg);
+            text-shadow: 0 0 15px rgba(239, 68, 68, 0.6); box-shadow: 0 0 20px rgba(239, 68, 68, 0.2), inset 0 0 10px rgba(239, 68, 68, 0.2);
+        }
+        .stamp-social {
+            bottom: -30px; left: -30px; color: #8b5cf6; border-color: #8b5cf6; transform: rotate(-12deg);
+            text-shadow: 0 0 15px rgba(139, 92, 246, 0.6); box-shadow: 0 0 20px rgba(139, 92, 246, 0.2), inset 0 0 10px rgba(139, 92, 246, 0.2);
+            animation-delay: -3s;
+        }
+        @keyframes stamp-float {
+            0%, 100% { transform: translate(0, 0) rotate(15deg); }
+            50% { transform: translate(5px, -10px) rotate(18deg); }
+        }
+        @keyframes stamp-float-alt {
+            0%, 100% { transform: translate(0, 0) rotate(-12deg); }
+            50% { transform: translate(-5px, 10px) rotate(-15deg); }
+        }
+        .stamp-social { animation-name: stamp-float-alt; }
+
+        .form-input { width: 100%; background: transparent; border-bottom: 2px solid #334155; padding: 12px 0; outline: none; transition: border 0.3s; color: white; }
+        .form-input:focus { border-color: #39FF14; }
+        .floating-group { position: relative; margin-top: 1rem; }
+        .floating-label { position: absolute; left: 0; top: 12px; color: #64748B; pointer-events: none; transition: all 0.3s ease; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; font-weight: 500; }
+        .form-input:focus ~ .floating-label, .form-input:not(:placeholder-shown) ~ .floating-label, .form-input:valid ~ .floating-label { top: -20px; font-size: 10px; color: #39FF14; font-weight: 800; }
+       
+        /* PREDATORY MAP STYLES - BLACK INK BLEED */
+        .mega-poster-frame {
+            background-color: #050505; /* Black Ink Base */
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(45, 212, 191, 0.12) 0px, transparent 50%), 
+                radial-gradient(at 100% 0%, rgba(139, 92, 246, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(45, 212, 191, 0.1) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(139, 92, 246, 0.1) 0px, transparent 50%);
+            background-size: 200% 200%;
+            animation: mesh-move 12s ease-in-out infinite;
+            border: 2px solid #8b5cf6;
+            padding: 3rem 2rem;
+            position: relative;
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.3), inset 0 0 20px rgba(45, 212, 191, 0.05);
+            border-radius: 12px;
+            overflow: visible;
+            cursor: none; /* Hide default cursor in this area */
+        }
+        @keyframes mesh-move {
+            0%, 100% { background-position: 0% 0%; }
+            33% { background-position: 100% 0%; }
+            66% { background-position: 0% 100%; }
+        }
+        .poster-corner {
+            position: absolute; width: 40px; height: 40px; border-color: #39FF14; border-style: solid; /* Green Corners for Night Vision vibe */
+            pointer-events: none; z-index: 5;
+        }
+        .tl { top: -2px; left: -2px; border-width: 4px 0 0 4px; border-radius: 12px 0 0 0; }
+        .tr { top: -2px; right: -2px; border-width: 4px 4px 0 0; border-radius: 0 12px 0 0; }
+        .bl { bottom: -2px; left: -2px; border-width: 0 0 4px 4px; border-radius: 0 0 0 12px; }
+        .br { bottom: -2px; right: -2px; border-width: 0 4px 4px 0; border-radius: 0 0 12px 0; }
+       
+        .map-container {
+            aspect-ratio: 16/7; background: #050505; border-radius: 12px; overflow: hidden; position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5); border: 1px solid rgba(57, 255, 20, 0.3); /* Green border */
+            transition: all 0.3s ease;
+        }
+        /* THERMAL / NIGHT VISION EFFECT ON HOVER */
+        .map-container:hover img {
+            filter: grayscale(1) sepia(1) hue-rotate(50deg) saturate(3) contrast(1.2); /* Green Night Vision */
+        }
+
+        /* SCROLLY ITEMS */
+        .scrolly-item { opacity: 0; transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1); will-change: transform, opacity; }
+        .scrolly-fade-up { transform: translateY(60px); }
+        .scrolly-slide-left { transform: translateX(-100px); }
+        .scrolly-slide-right { transform: translateX(100px); }
+        .scrolly-scale { transform: scale(0.85); }
+        .scrolly-item.active { opacity: 1; transform: translate(0, 0) scale(1); }
+       
+        /* GOOEY TITLE */
+        .gooey-liquid-title {
+            background: linear-gradient(to right, #0A1128 20%, #D4AF37 40%, #FFF8DC 50%, #D4AF37 60%, #0A1128 80%);
+            background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            filter: url(#goo);
+            animation: liquid-reveal-anim 3s cubic-bezier(0.2, 0.8, 0.2, 1) forwards, sparkShine 6s linear infinite;
+            opacity: 0; display: inline-block;
+        }
+        @keyframes liquid-reveal-anim {
+            0% { opacity: 0; letter-spacing: -0.5em; transform: translateY(30px) scale(0.9); filter: url(#goo) blur(5px); }
+            40% { opacity: 1; }
+            100% { opacity: 1; letter-spacing: normal; transform: translateY(0) scale(1); filter: url(#goo) blur(0px); }
+        }
+
+        /* INK BLEED (DARK) */
+        .ink-bleed-section {
+            margin-top: -15vh; padding-top: 20vh; position: relative; z-index: 50;
+            background-color: #050505; /* Black Ink */
+            color: #fff; /* White Text */
+            clip-path: circle(150% at 50% 50%); -webkit-clip-path: circle(150% at 50% 50%);
+            transition: clip-path 1.2s cubic-bezier(0.645, 0.045, 0.355, 1), -webkit-clip-path 1.2s cubic-bezier(0.645, 0.045, 0.355, 1);
+            will-change: clip-path;
+        }
+        .ink-bleed-section.active { clip-path: circle(150% at 50% 50%); -webkit-clip-path: circle(150% at 50% 50%); }
+
+        /* SPLATTERS */
+        .signature-splatter { position: absolute; top: 50%; left: 50%; width: 350px; height: 350px; transform: translate(-50%, -50%) scale(0); border-radius: 50%; z-index: 5; opacity: 0; pointer-events: none; transition: transform 0.6s ease-out, opacity 0.4s ease; mix-blend-mode: screen; }
+        .group:hover .signature-splatter { opacity: 0.8; transform: translate(-50%, -50%) scale(1.2); }
+        .splatter-eagle { background: radial-gradient(circle, rgba(251, 191, 36, 1) 0%, rgba(245, 158, 11, 0) 70%); filter: blur(8px); clip-path: polygon(20% 0%, 80% 0%, 100% 20%, 100% 80%, 80% 100%, 20% 100%, 0% 80%, 0% 20%); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s; }
+        .group:hover .splatter-eagle { transform: translate(-50%, -50%) scale(1.5); }
+        .splatter-panther { background: radial-gradient(circle at 40% 40%, #581c87, #000); filter: url(#goo) blur(2px); transition: transform 2s ease-in-out, opacity 1s ease; opacity: 0; mix-blend-mode: normal; }
+        .group:hover .splatter-panther { opacity: 0.9; transform: translate(-50%, -50%) scale(1.6) rotate(45deg); }
+        .splatter-bull { background: radial-gradient(circle, #ef4444 10%, #7f1d1d 80%, transparent 100%); filter: contrast(1.5); transition: transform 0.2s cubic-bezier(0.6, -0.28, 0.735, 0.045); }
+        .group:hover .splatter-bull { transform: translate(-50%, -50%) scale(1.4); opacity: 0.7; }
+        .splatter-shark { background: radial-gradient(circle at 50% 50%, #0ea5e9 0%, transparent 50%); filter: blur(4px); transition: transform 0.5s ease-out; }
+        .group:hover .splatter-shark { transform: translate(-50%, -50%) scale(1.8) rotate(180deg); opacity: 0.8; }
+        .splatter-snake { background: conic-gradient(from 0deg at 50% 50%, transparent 0deg, #22c55e 180deg, transparent 360deg); filter: blur(10px); transition: transform 0.8s ease-in-out; }
+        .group:hover .splatter-snake { transform: translate(-50%, -50%) scale(1.5) rotate(120deg); opacity: 0.7; }
+
+        /* Letter Span */
+        .letter-span { display: inline-block; transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); opacity: 0; transform: translateY(50px) rotateX(90deg); }
+        .active .letter-span { opacity: 1; transform: translateY(0) rotateX(0); }
+
+        /* 1. SPEED-GLITCH REVEAL */
+        .glitch-text {
+            position: relative;
+            color: white;
+            opacity: 0; /* Initially hidden */
+        }
+        .glitch-text.active {
+            opacity: 1;
+            animation: glitch-anim 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+        }
+        .glitch-text.active::before, .glitch-text.active::after {
+            content: attr(data-text);
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            opacity: 0.8;
+        }
+        .glitch-text.active::before {
+            color: #0ff; z-index: -1; animation: glitch-anim-1 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
+        }
+        .glitch-text.active::after {
+            color: #f0f; z-index: -2; animation: glitch-anim-2 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
+        }
+        @keyframes glitch-anim {
+            0% { opacity: 0; transform: translate(0); text-shadow: -2px 0 red; clip-path: inset(50% 0 30% 0); }
+            20% { opacity: 1; clip-path: inset(10% 0 60% 0); }
+            40% { clip-path: inset(80% 0 5% 0); }
+            60% { clip-path: inset(20% 0 50% 0); text-shadow: 2px 0 blue; }
+            80% { clip-path: inset(40% 0 10% 0); }
+            100% { opacity: 1; transform: translate(0); text-shadow: none; clip-path: inset(0 0 0 0); color: white; } /* Final state: Metallic Gold/White handled by existing classes or inline override if needed, but animation resets to white/clean */
+        }
+        @keyframes glitch-anim-1 {
+            0% { transform: translate(-2px, 2px); } 20% { transform: translate(2px, -2px); } 40% { transform: translate(-2px, 2px); }
+            60% { transform: translate(2px, -2px); } 80% { transform: translate(-2px, 2px); } 100% { transform: translate(0); }
+        }
+        @keyframes glitch-anim-2 {
+            0% { transform: translate(2px, -2px); } 20% { transform: translate(-2px, 2px); } 40% { transform: translate(2px, -2px); }
+            60% { transform: translate(-2px, 2px); } 80% { transform: translate(2px, -2px); } 100% { transform: translate(0); }
+        }
+        /* Final stabilizing color */
+        .glitch-text.active.stabilized {
+            animation: none;
+            background: linear-gradient(to bottom, #ffffff, #D4AF37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 5px rgba(212, 175, 55, 0.5));
+        }
+
+        /* 2. SNIPER CROSSHAIR CURSOR */
+        #sniper-cursor {
+            position: fixed; pointer-events: none; z-index: 9999;
+            width: 40px; height: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.8); border-radius: 50%;
+            transform: translate(-50%, -50%);
+            display: none; /* Shown via JS */
+            transition: border-color 0.2s, width 0.2s, height 0.2s, box-shadow 0.2s;
+        }
+        #sniper-cursor::before, #sniper-cursor::after {
+            content: ''; position: absolute; background: rgba(255, 255, 255, 0.8);
+            top: 50%; left: 50%; transform: translate(-50%, -50%);
+        }
+        #sniper-cursor::before { width: 100%; height: 1px; } /* Horizontal line */
+        #sniper-cursor::after { width: 1px; height: 100%; } /* Vertical line */
+       
+        /* Target Locked State */
+        #sniper-cursor.locked {
+            border-color: #D4AF37;
+            width: 30px; height: 30px; /* Snaps tighter */
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.8);
+            animation: cursor-pulse 0.5s infinite alternate;
+        }
+        #sniper-cursor.locked::before, #sniper-cursor.locked::after { background: #D4AF37; }
+        @keyframes cursor-pulse { from { transform: translate(-50%, -50%) scale(1); } to { transform: translate(-50%, -50%) scale(1.1); } }
+
+        /* NUMBER STROKE EFFECT */
+        .text-stroke-1 {
+            -webkit-text-stroke: 1px rgba(255,255,255,0.3);
+            color: transparent;
+        }
+
+        /* BUTTON FLASHING ANIMATION - MODIFIED: Starts Green */
+        @keyframes flash-green {
+            0%, 100% { 
+                background-color: #39FF14; 
+                color: #000000; 
+                border-color: #39FF14; 
+                box-shadow: 0 0 25px rgba(57,255,20,0.6); 
+            }
+            50% { 
+                background-color: rgba(0,0,0,0.9); 
+                color: #39FF14; 
+                border-color: #39FF14; 
+                box-shadow: 0 0 10px rgba(57,255,20,0.2); 
+            }
+        }
+        .flash-btn { 
+            animation: flash-green 1.5s infinite ease-in-out; 
+        }
+        .flash-btn:hover { 
+            animation: none; 
+            background-color: #39FF14; 
+            color: black; 
+            box-shadow: 0 0 40px #39FF14; 
+            transform: scale(1.05); 
+        }
+
+        /* NEW: METAL BREATHE ANIMATION FOR TITLE */
+        @keyframes metal-breathe {
+            0%, 100% { 
+                filter: drop-shadow(0 10px 20px rgba(0,0,0,0.8)) brightness(1); 
+                transform: scale(1);
+            }
+            50% { 
+                filter: drop-shadow(0 0 30px rgba(212, 175, 55, 0.3)) brightness(1.2); 
+                transform: scale(1.02); 
+            }
+        }
+        .animate-metal-breathe {
+            animation: metal-breathe 6s ease-in-out infinite;
+        }
+
+        /* NEW: BOARD FLOATING ANIMATION */
+        @keyframes float-board {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(1deg); }
+        }
+
+        /* NEW: NOISE GRAIN EFFECT */
+        /* Tt noise grain nhanh */
+.noise-bg {
+  display: none !important;
+}.noise-bg {
+            position: absolute; inset: 0; pointer-events: none; z-index: 5; opacity: 0.08;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* NEW: STAGGERED REVEAL CLASSES - MODIFIED: Slide Down from Top */
+        .board-reveal-item {
+            opacity: 0;
+            transform: translateY(-150px); /* Slide Down from light source */
+            transition: all 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .board-reveal-item.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* EAT THE STREET TEXT STROKE */
+        .stroke-text-heavy {
+            -webkit-text-stroke: 2px rgba(255, 255, 255, 0.1);
+            color: transparent;
+        }
+
+        /* NEW: JOURNEY PROGRESS LINE ANIMATION */
+        @keyframes grow-line {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        .animate-progress-line {
+            animation: grow-line 2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation-delay: 0.5s;
+        }
+
+        /* NEW: MAP GRID BACKGROUND FOR PLAYBOOK */
+        .radar-grid {
+            background-image: 
+                linear-gradient(rgba(57, 255, 20, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(57, 255, 20, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        
+        .map-path-dashed {
+            background-image: linear-gradient(to bottom, #39FF14 50%, transparent 50%);
+            background-size: 2px 20px;
+            background-repeat: repeat-y;
+        }
+
+        /* NEW: HOLOGRAPHIC SCANNER ANIMATION */
+        @keyframes scan-vertical {
+            0% { top: 0%; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+        .scanner-line {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #39FF14;
+            box-shadow: 0 0 15px #39FF14, 0 0 30px #39FF14;
+            animation: scan-vertical 3s linear infinite;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        /* NEW: BREATHING BORDER GLOW */
+        @keyframes border-breathe {
+            0%, 100% { border-color: rgba(57, 255, 20, 0.3); box-shadow: 0 0 20px rgba(57, 255, 20, 0.1); }
+            50% { border-color: rgba(57, 255, 20, 0.8); box-shadow: 0 0 40px rgba(57, 255, 20, 0.3), inset 0 0 20px rgba(57, 255, 20, 0.1); }
+        }
+        .holo-card {
+            animation: border-breathe 4s infinite ease-in-out;
+        }
+
+        /* NEW: INTERACTIVE STICKERS */
+        .sticker {
+            position: absolute;
+            cursor: grab;
+            filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.5));
+            transition: transform 0.1s cubic-bezier(0.1, 0.7, 1.0, 0.1);
+            user-select: none;
+            z-index: 50; /* Above boards */
+        }
+        .sticker:active {
+            cursor: grabbing;
+            transform: scale(1.1) rotate(5deg) !important;
+            filter: drop-shadow(5px 10px 15px rgba(0,0,0,0.6));
+            z-index: 100;
+        }
+        /* Sticker variations */
+        .sticker-graffiti {
+            font-family: 'Brush Script MT', cursive;
+            color: #39FF14;
+            font-size: 2rem;
+            transform: rotate(-15deg);
+            text-shadow: 2px 2px 0 #000;
+        }
+        .sticker-badge {
+            background: #D4AF37;
+            color: black;
+            padding: 5px 10px;
+            font-family: 'Anton', sans-serif;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            border: 2px solid white;
+            transform: rotate(5deg);
+        }
+        .sticker-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #ef4444;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            border: 3px solid white;
+            transform: rotate(-10deg);
+        }
+    </style>
+</head>
+<body class="selection:bg-scater-gold selection:text-white">
+
+    <nav class="fixed w-full z-[9999] bg-black/90 backdrop-blur-lg border-b border-white/10 h-20">
+        <div class="container mx-auto px-6 h-full flex justify-between items-center">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="switchView('home')">
+                <div class="w-10 h-10 rounded-full bg-scater-bgDark flex items-center justify-center text-white font-display text-lg border border-white/20">S</div>
+                <div class="flex flex-col text-left">
+                    <span class="text-xl font-display text-white leading-none">Scaters</span>
+                    <span class="text-[9px] font-serif uppercase tracking-[0.2em] text-scater-gold">British Heritage</span>
+                </div>
+            </div>
+            <div class="hidden md:flex items-center space-x-8">
+                <button onclick="switchView('home')" class="text-[11px] font-bold uppercase tracking-[0.1em] text-white/80 hover:text-scater-gold transition-colors">THE HERITAGE TOUR</button>
+                <a href="#collection" onclick="switchView('home')" class="text-[11px] font-bold uppercase tracking-[0.1em] text-white/80 hover:text-scater-gold transition-colors">THE RAPTOR COLLECTION</a>
+                <a href="#fiesta" onclick="switchView('home')" class="text-[11px] font-bold uppercase tracking-[0.1em] text-white/80 hover:text-scater-gold transition-colors">THE CHALLENGE</a>
+                <a href="#registration" onclick="switchView('home')" class="px-5 py-2 bg-scater-neonGreen/10 border border-scater-neonGreen text-scater-neonGreen text-[10px] font-bold uppercase tracking-widest rounded hover:bg-scater-neonGreen hover:text-black transition-all">JOIN NOW</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Custom Cursor Element -->
+    <div id="sniper-cursor"></div>
+
+    <main class="pt-20">
+        <div id="home-view" class="fade-in">
+            <!-- Hero - REDESIGNED: INTEGRATED INTRO & TEAM (Compact Layout) -->
+            <section class="min-h-[90vh] flex items-center bg-[#050505] relative overflow-hidden border-b border-white/5 py-12">
+                
+                <!-- Atmospheric Background -->
+                <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-[#1a1a1a] via-[#050505] to-black opacity-80"></div>
+                <div class="absolute top-[-10%] right-[-10%] w-[600px] h-[600px] bg-scater-gold/5 rounded-full blur-[120px] pointer-events-none"></div>
+                <div class="absolute bottom-[-10%] left-[-10%] w-[600px] h-[600px] bg-scater-neonGreen/5 rounded-full blur-[100px] pointer-events-none"></div>
+                
+                <!-- Floating Splatter Element (Subtle) -->
+                <div class="absolute top-1/3 left-1/2 transform -translate-x-1/2 -translate-y-1/2 opacity-10 pointer-events-none mix-blend-screen">
+                    <div class="w-[800px] h-[800px] bg-gradient-to-tr from-scater-gold to-transparent rounded-full blur-3xl"></div>
+                </div>
+
+                <div class="container mx-auto px-6 relative z-10 grid lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- LEFT COLUMN: BRAND & BOSS INTRO -->
+                    <div class="lg:col-span-5 scrolly-item scrolly-slide-left relative flex flex-col justify-center">
+                        <!-- Decorative Tech Line -->
+                        <div class="flex items-center gap-2 mb-6">
+                            <div class="w-2 h-2 bg-scater-neonGreen rounded-full animate-pulse"></div>
+                            <span class="font-mono text-scater-neonGreen text-[10px] tracking-[0.3em] uppercase">Incoming Transmission</span>
+                        </div>
+                        
+                        <h1 class="text-6xl md:text-8xl font-display mb-4 leading-[0.85] text-white tracking-tighter">
+                            <span class="block text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-200 to-slate-500">RAPTOR</span>
+                            <span class="block text-stroke-1 text-transparent hover:text-white/10 transition-colors duration-500 cursor-default">ROADSHOW</span>
+                            <span class="block text-scater-gold" style="text-shadow: 0 0 30px rgba(212,175,55,0.4);">2026</span>
+                        </h1>
+
+                        <!-- SCATERS BOSS INTRO INTEGRATED -->
+                        <div class="mt-6 border-l-2 border-scater-neonGreen pl-6 py-2 bg-white/5 rounded-r-lg">
+                            <h3 class="text-scater-neonGreen font-bold uppercase text-sm mb-2 tracking-widest">Meet The Boss: Scaters</h3>
+                            <p class="text-slate-300 text-xs leading-relaxed font-light mb-2">
+                                "Small in size, massive in attitude. Born in the chaos of the UK underground, Scaters has summoned the elite predators of Spain."
+                            </p>
+                            <p class="text-white text-xs font-bold italic">"We don't just ride the streets; we eat them."</p>
+                        </div>
+
+                        <div class="flex flex-wrap gap-4 mt-8">
+                            <a href="#collection" class="btn-scratch px-8 py-3 bg-scater-gold text-black font-bold text-xs tracking-[0.2em] uppercase hover:bg-white hover:text-black transition-all shadow-[0_0_20px_rgba(212,175,55,0.3)]">
+                                THE RAPTOR COLLECTION
+                            </a>
+                            <a href="#registration" class="px-8 py-3 border border-white/20 text-white font-bold text-xs tracking-[0.2em] uppercase hover:border-scater-neonGreen hover:text-scater-neonGreen hover:shadow-[0_0_15px_rgba(57,255,20,0.2)] transition-all bg-white/5 backdrop-blur-sm">
+                                Join The Hunt
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- RIGHT COLUMN: THE PRO TEAM (Moved from separate section) -->
+                    <div class="lg:col-span-7 relative scrolly-item scrolly-slide-right">
+                         <div class="flex items-end justify-between mb-4 border-b border-white/10 pb-2">
+                            <h3 class="text-xl font-display uppercase text-white">Elite Squad Deployed</h3>
+                            <span class="text-[10px] font-mono text-scater-gold uppercase tracking-widest animate-pulse">Select Agent</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <!-- Card 1: Jaime -->
+                            <div class="group relative h-[350px] bg-[#0a0a0a] rounded-sm overflow-hidden border border-white/10 hover:border-purple-500/50 transition-all duration-500 cursor-pointer">
+                                <img src="https://i.pravatar.cc/150?u=a042581f4e29026024d" class="absolute inset-0 w-full h-full object-cover filter grayscale brightness-75 group-hover:grayscale-0 group-hover:brightness-100 transition-all duration-700">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-90"></div>
+                                
+                                <div class="absolute inset-0 p-4 flex flex-col justify-end">
+                                    <div class="transform translate-y-2 group-hover:-translate-y-2 transition-transform duration-500">
+                                        <span class="text-purple-400 font-mono text-[9px] uppercase tracking-widest mb-1 block opacity-0 group-hover:opacity-100 transition-opacity duration-300">The Panther</span>
+                                        <h4 class="text-lg font-display text-white uppercase mb-0 leading-tight">Jaime<br>Mateu</h4>
+                                        <div class="w-8 h-[1px] bg-purple-500 mt-2 mb-2 origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500"></div>
+                                        
+                                        <!-- Hidden Description -->
+                                        <div class="h-0 group-hover:h-auto overflow-hidden transition-all duration-500">
+                                            <p class="text-[9px] text-slate-300 leading-tight">"Silent aggression. High-speed transition & unpredictable lines."</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card 2: Danny -->
+                            <div class="group relative h-[350px] bg-[#0a0a0a] rounded-sm overflow-hidden border border-white/10 hover:border-blue-500/50 transition-all duration-500 cursor-pointer">
+                                <img src="https://i.pravatar.cc/150?u=a042581f4e29026704d" class="absolute inset-0 w-full h-full object-cover filter grayscale brightness-75 group-hover:grayscale-0 group-hover:brightness-100 transition-all duration-700">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-90"></div>
+                                
+                                <div class="absolute inset-0 p-4 flex flex-col justify-end">
+                                    <div class="transform translate-y-2 group-hover:-translate-y-2 transition-transform duration-500">
+                                        <span class="text-blue-400 font-mono text-[9px] uppercase tracking-widest mb-1 block opacity-0 group-hover:opacity-100 transition-opacity duration-300">The Shark</span>
+                                        <h4 class="text-lg font-display text-white uppercase mb-0 leading-tight">Danny<br>Leon</h4>
+                                        <div class="w-8 h-[1px] bg-blue-500 mt-2 mb-2 origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500"></div>
+                                        <div class="h-0 group-hover:h-auto overflow-hidden transition-all duration-500">
+                                            <p class="text-[9px] text-slate-300 leading-tight">"Deep end dominator. Technical bowl riding & massive airs."</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card 3: Adria -->
+                            <div class="group relative h-[350px] bg-[#0a0a0a] rounded-sm overflow-hidden border border-white/10 hover:border-yellow-500/50 transition-all duration-500 cursor-pointer">
+                                <img src="https://i.pravatar.cc/150?u=a04258114e29026302d" class="absolute inset-0 w-full h-full object-cover filter grayscale brightness-75 group-hover:grayscale-0 group-hover:brightness-100 transition-all duration-700">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-90"></div>
+                                
+                                <div class="absolute inset-0 p-4 flex flex-col justify-end">
+                                    <div class="transform translate-y-2 group-hover:-translate-y-2 transition-transform duration-500">
+                                        <span class="text-yellow-400 font-mono text-[9px] uppercase tracking-widest mb-1 block opacity-0 group-hover:opacity-100 transition-opacity duration-300">The Eagle</span>
+                                        <h4 class="text-lg font-display text-white uppercase mb-0 leading-tight">Adria<br>Da Silva</h4>
+                                        <div class="w-8 h-[1px] bg-yellow-500 mt-2 mb-2 origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500"></div>
+                                        <div class="h-0 group-hover:h-auto overflow-hidden transition-all duration-500">
+                                            <p class="text-[9px] text-slate-300 leading-tight">"Sky King. Big gaps & technical street precision."</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="marquee-wrapper">
+                <div class="marquee-content">
+                    JOIN THE CHALLENGE • RAPTOR ROADSHOW 2026 • MASTER THE STREETS • HERITAGE EDITION • UK PRECISION • SPAIN SOUL • 
+                </div>
+            </div>
+
+            <!-- Collection - SIMPLIFIED: CLEAN & ERROR-FREE -->
+            <section id="collection" class="py-20 bg-black relative overflow-hidden">
+                 <div class="container mx-auto px-6 relative z-10 text-center">
+                    <!-- Title -->
+                    <h2 class="text-5xl md:text-7xl font-display uppercase text-white mb-12 tracking-tighter">
+                        THE RAPTOR COLLECTION
+                    </h2>
+
+                    <!-- Simple Grid (No Complex JS Effects) -->
+                    <div id="product-grid" class="flex flex-col md:flex-row gap-4 h-[600px] w-full justify-center">
+                        <!-- Content injected by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- PRO SKATE CHALLENGE (UPDATED EFFECTS) -->
+            <section id="fiesta" class="py-32 bg-[#050505] text-center ink-bleed-section">
+                <div class="container mx-auto px-6">
+                    <!-- 2. INTERACTIVE MAP AREA (Sniper Cursor) -->
+                    <div class="mega-poster-frame scrolly-item scrolly-scale relative z-20 predatory-zone">
+                        <div class="poster-corner tl"></div><div class="poster-corner tr"></div>
+                        <div class="poster-corner bl"></div><div class="poster-corner br"></div>
+                        
+                        <!-- NEW: MISSION BRIEFING INTERFACE (ENGLISH) -->
+                        <div class="text-center mb-16 relative z-10 text-white">
+                            <div class="inline-block border border-scater-neonGreen/30 bg-scater-neonGreen/5 px-6 py-2 rounded mb-6 backdrop-blur-md">
+                                <span class="text-scater-neonGreen font-mono font-bold uppercase tracking-[0.2em] text-xs animate-pulse">
+                                    <i class="fa-solid fa-crosshairs mr-2"></i>Operation Predatory Hunt 2026
+                                </span>
+                            </div>
+                            
+                            <h1 class="text-5xl md:text-7xl mt-2 mb-6 font-display uppercase leading-none text-white drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]">
+                                Territory Conquest<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-scater-neonGreen to-emerald-600">Roadmap</span>
+                            </h1>
+                            
+                            <div class="max-w-3xl mx-auto bg-black/60 border-l-2 border-scater-neonGreen p-6 text-left mb-12 backdrop-blur-sm">
+                                <p class="text-slate-300 text-sm md:text-base font-light leading-relaxed mb-4">
+                                    <strong class="text-white uppercase">Welcome Apex Hunters.</strong> This is not just a skate tour; it is an expedition to assert dominance. "The Predatory Hunt" is where the line between technical skill and primal instinct blurs.
+                                </p>
+                            </div>
+
+                            <!-- WEAPONRY GRID (English) -->
+                            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-16 text-left">
+                                <div class="col-span-1 md:col-span-4 mb-2 flex items-center gap-2">
+                                    <i class="fa-solid fa-khanda text-scater-gold"></i>
+                                    <h3 class="text-scater-gold font-bold uppercase text-xs tracking-widest">01. Ultimate Weaponry: The Raptor Collection</h3>
+                                </div>
+                                
+                                <!-- Panther -->
+                                <div class="bg-white/5 border border-white/10 p-4 rounded hover:border-purple-500/50 transition-colors group">
+                                    <h4 class="text-purple-400 font-display uppercase text-lg mb-1 group-hover:text-purple-300">The Panther</h4>
+                                    <p class="text-[10px] text-slate-400 leading-relaxed">For those lurking in shadows. Prioritizes silence & absolute precision.</p>
+                                </div>
+                                <!-- Shark -->
+                                <div class="bg-white/5 border border-white/10 p-4 rounded hover:border-blue-500/50 transition-colors group">
+                                    <h4 class="text-blue-400 font-display uppercase text-lg mb-1 group-hover:text-blue-300">The Shark</h4>
+                                    <p class="text-[10px] text-slate-400 leading-relaxed">Master the flow. Cut through the wind with speed in bowls.</p>
+                                </div>
+                                <!-- Eagle -->
+                                <div class="bg-white/5 border border-white/10 p-4 rounded hover:border-yellow-500/50 transition-colors group">
+                                    <h4 class="text-yellow-400 font-display uppercase text-lg mb-1 group-hover:text-yellow-300">The Eagle</h4>
+                                    <p class="text-[10px] text-slate-400 leading-relaxed">Sky hunter. Dominate the air with soaring high tricks.</p>
+                                </div>
+                                <!-- Bull -->
+                                <div class="bg-white/5 border border-white/10 p-4 rounded hover:border-red-500/50 transition-colors group">
+                                    <h4 class="text-red-400 font-display uppercase text-lg mb-1 group-hover:text-red-300">The Bull</h4>
+                                    <p class="text-[10px] text-slate-400 leading-relaxed">Raw power. Crush every stair set & heavy obstacle.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between border-b border-white/10 pb-2 mb-8">
+                                <span class="text-scater-neonGreen font-bold uppercase text-xs tracking-widest"><i class="fa-solid fa-map-location-dot mr-2"></i>02. Hunting Grounds</span>
+                                <span class="text-[10px] font-mono text-slate-500">STATUS: ACTIVE</span>
+                            </div>
+                        </div>
+
+                        <div class="relative w-full max-w-5xl mx-auto mb-24 scrolly-item scrolly-fade-up">
+                            <!-- ADDED ID TO THIS CONTAINER FOR SPECIFIC CURSOR INTERACTION -->
+                            <div class="map-container group text-left" id="hunting-map-container">
+                                <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=1200" alt="Hunting Map" class="w-full h-full object-cover opacity-60 grayscale group-hover:grayscale-0 transition-all duration-200">
+                                <div class="absolute inset-0 bg-gradient-to-r from-[#050505]/80 via-transparent to-[#050505]/80"></div>
+                                <div class="absolute inset-0 z-10">
+                                    <!-- Map Markers - Targets for Sniper Cursor -->
+                                    <div class="absolute top-[40%] left-[50%] transform -translate-x-1/2 -translate-y-1/2 text-center group/pin map-target" data-target="Madrid">
+                                        <div class="w-4 h-4 bg-scater-neonGreen rounded-full animate-ping absolute opacity-75"></div><div class="w-4 h-4 bg-white rounded-full border-4 border-scater-neonGreen relative z-10"></div>
+                                        <div class="mt-2 bg-black/90 text-white text-[9px] uppercase font-bold px-2 py-1 rounded border border-scater-neonGreen/50">Madrid</div>
+                                    </div>
+                                    <div class="absolute top-[20%] left-[40%] transform -translate-x-1/2 -translate-y-1/2 text-center group/pin map-target" data-target="Bilbao">
+                                        <div class="w-4 h-4 bg-scater-neonGreen rounded-full animate-ping absolute opacity-75"></div><div class="w-4 h-4 bg-white rounded-full border-4 border-scater-neonGreen relative z-10"></div>
+                                        <div class="mt-2 bg-black/90 text-white text-[9px] uppercase font-bold px-2 py-1 rounded border border-scater-neonGreen/50">Bilbao</div>
+                                    </div>
+                                    <div class="absolute top-[35%] left-[80%] transform -translate-x-1/2 -translate-y-1/2 text-center group/pin map-target" data-target="Barcelona">
+                                        <div class="w-4 h-4 bg-scater-neonGreen rounded-full animate-ping absolute opacity-75"></div><div class="w-4 h-4 bg-white rounded-full border-4 border-scater-neonGreen relative z-10"></div>
+                                        <div class="mt-2 bg-black/90 text-white text-[9px] uppercase font-bold px-2 py-1 rounded border border-scater-neonGreen/50">Barcelona</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3. STAGE CARDS GRID (STATIC CONTENT) -->
+                        <div id="city-cards-grid" class="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8 relative z-10 scrolly-item scrolly-fade-up"></div>
+                    </div>
+
+                    <!-- Journey Path Container -->
+                    <div class="relative">
+                        
+                        <!-- Connecting Line (Desktop) -->
+                        <div class="hidden md:block absolute top-[32px] left-0 w-full h-[2px] bg-white/10 z-0"></div>
+                        <div class="hidden md:block absolute top-[32px] left-0 w-0 h-[2px] bg-gradient-to-r from-scater-neonGreen via-scater-neonGreen to-scater-gold z-0 animate-progress-line shadow-[0_0_15px_rgba(57,255,20,0.5)]"></div>
+
+                        <div class="grid md:grid-cols-3 gap-12 relative z-10">
+                            
+                            <!-- STEP 1: DEPLOYMENT (Survival Rules) -->
+                            <div class="scrolly-item scrolly-slide-left group relative pt-16">
+                                <!-- Number Node -->
+                                <div class="absolute top-0 left-1/2 -translate-x-1/2 w-16 h-16 bg-[#050505] border-2 border-scater-neonGreen rounded-full flex items-center justify-center text-2xl font-display text-white z-10 shadow-[0_0_20px_rgba(57,255,20,0.3)] group-hover:scale-110 transition-transform duration-300">
+                                    01
+                                </div>
+                                
+                                <!-- Card -->
+                                <div class="bg-gradient-to-b from-white/5 to-transparent border border-white/10 p-8 rounded-xl hover:border-scater-neonGreen/50 transition-colors text-center h-full relative overflow-hidden group-hover:bg-white/5">
+                                    <div class="absolute top-0 left-0 w-full h-1 bg-scater-neonGreen/50 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500"></div>
+                                    
+                                    <div class="mb-4 text-scater-neonGreen text-3xl"><i class="fa-solid fa-person-running"></i></div>
+                                    <h3 class="text-xl font-display uppercase text-white mb-2">Deployment</h3>
+                                    <p class="text-[10px] text-scater-neonGreen uppercase tracking-widest mb-6 font-mono">Survival Protocols</p>
+                                    
+                                    <ul class="text-sm text-slate-400 space-y-3 text-left border-t border-white/5 pt-4">
+                                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-scater-neonGreen mt-1 text-xs"></i> 3 Runs to prove dominance.</li>
+                                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-scater-neonGreen mt-1 text-xs"></i> 45s time limit per run.</li>
+                                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-scater-neonGreen mt-1 text-xs"></i> Helmet mandatory.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- STEP 2: ENGAGEMENT (Criteria) -->
+                            <div class="scrolly-item scrolly-fade-up group relative pt-16 mt-8 md:mt-0">
+                                <!-- Number Node -->
+                                <div class="absolute top-0 left-1/2 -translate-x-1/2 w-16 h-16 bg-[#050505] border-2 border-scater-neonGreen rounded-full flex items-center justify-center text-2xl font-display text-white z-10 shadow-[0_0_20px_rgba(57,255,20,0.3)] group-hover:scale-110 transition-transform duration-300">
+                                    02
+                                </div>
+
+                                <!-- Card -->
+                                <div class="bg-gradient-to-b from-white/5 to-transparent border border-white/10 p-8 rounded-xl hover:border-scater-neonGreen/50 transition-colors text-center h-full relative overflow-hidden group-hover:bg-white/5">
+                                    <div class="absolute top-0 left-0 w-full h-1 bg-scater-neonGreen/50 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500"></div>
+
+                                    <div class="mb-4 text-scater-neonGreen text-3xl"><i class="fa-solid fa-crosshairs"></i></div>
+                                    <h3 class="text-xl font-display uppercase text-white mb-2">Engagement</h3>
+                                    <p class="text-[10px] text-scater-neonGreen uppercase tracking-widest mb-6 font-mono">Scoring Matrix</p>
+                                    
+                                    <div class="grid grid-cols-2 gap-2 text-left border-t border-white/5 pt-4">
+                                        <div class="bg-black/50 p-3 rounded border border-white/5">
+                                            <span class="block text-xs font-bold text-white uppercase">Tech</span>
+                                            <span class="text-[10px] text-slate-500">Difficulty level</span>
+                                        </div>
+                                        <div class="bg-black/50 p-3 rounded border border-white/5">
+                                            <span class="block text-xs font-bold text-white uppercase">Flow</span>
+                                            <span class="text-[10px] text-slate-500">Speed & Style</span>
+                                        </div>
+                                        <div class="col-span-2 bg-black/50 p-3 rounded border border-white/5">
+                                            <span class="block text-xs font-bold text-white uppercase">Execution</span>
+                                            <span class="text-[10px] text-slate-500">Clean landings, no hand touches.</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- STEP 3: EXTRACTION (The Prize) -->
+                            <div class="scrolly-item scrolly-slide-right group relative pt-16 mt-8 md:mt-0">
+                                <!-- Number Node -->
+                                <div class="absolute top-0 left-1/2 -translate-x-1/2 w-20 h-20 bg-scater-gold text-black rounded-full flex items-center justify-center text-3xl font-display z-20 shadow-[0_0_40px_rgba(212,175,55,0.6)] animate-pulse border-4 border-[#050505]">
+                                    <i class="fa-solid fa-trophy"></i>
+                                </div>
+
+                                <!-- Card -->
+                                <div class="bg-gradient-to-b from-scater-gold/20 to-black border border-scater-gold/50 p-8 rounded-xl relative transition-all duration-300 hover:shadow-[0_0_50px_rgba(212,175,55,0.15)] transform group-hover:-translate-y-2 h-full">
+                                    <!-- Corner Accents -->
+                                    <div class="absolute top-0 left-0 w-full h-full border border-scater-gold/20 rounded-xl pointer-events-none"></div>
+                                    <div class="absolute -top-1 -left-1 w-3 h-3 bg-scater-gold"></div>
+                                    <div class="absolute -top-1 -right-1 w-3 h-3 bg-scater-gold"></div>
+                                    <div class="absolute -bottom-1 -left-1 w-3 h-3 bg-scater-gold"></div>
+                                    <div class="absolute -bottom-1 -right-1 w-3 h-3 bg-scater-gold"></div>
+
+                                    <div class="mb-2 text-scater-gold text-xl font-mono uppercase tracking-widest mt-4">Extraction</div>
+                                    <h3 class="text-3xl font-display uppercase text-white mb-6">The Golden Bounty</h3>
+                                    
+                                    <div class="space-y-4">
+                                        <div class="flex items-center justify-between border-b border-scater-gold/20 pb-2">
+                                            <span class="font-bold text-white uppercase text-xs tracking-wider">Grand Prize</span>
+                                            <span class="font-display text-2xl text-scater-gold">€10,000</span>
+                                        </div>
+                                        <div class="flex items-center justify-between border-b border-scater-gold/20 pb-2">
+                                            <span class="font-bold text-white uppercase text-xs tracking-wider">Sponsorship</span>
+                                            <span class="font-display text-lg text-scater-gold">Pro Deal</span>
+                                        </div>
+                                        
+                                        <button onclick="document.getElementById('registration').scrollIntoView()" class="mt-6 w-full py-3 bg-scater-gold hover:bg-white text-black font-bold text-[10px] uppercase tracking-[0.2em] transition-all shadow-[0_0_20px_rgba(212,175,55,0.4)]">
+                                            Claim Bounty
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ACCESSORIES SECTION - REDESIGNED: HUNT LOADOUT -->
+            <!-- Increased top padding to pt-24 for better spacing -->
+            <section id="accessories" class="pt-24 pb-32 bg-[#050505] border-t border-white/5 text-center scrolly-item scrolly-fade-up relative">
+                <!-- Background Texture -->
+                <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#39FF14 1px, transparent 1px); background-size: 20px 20px;"></div>
+
+                <div class="container mx-auto px-6 relative z-10">
+                    <!-- Increased margin-bottom to mb-20 to separate title from grid -->
+                    <div class="mb-20 relative inline-block group cursor-default">
+                        <span class="text-scater-neonGreen font-mono text-xs tracking-[0.4em] uppercase mb-4 block animate-pulse">Inventory Check</span>
+                        
+                        <!-- Title Scaled Up & Given Glow -->
+                        <h2 class="text-6xl md:text-8xl lg:text-9xl font-display uppercase text-white mb-6 relative z-10 drop-shadow-[0_0_30px_rgba(255,255,255,0.2)] tracking-tighter">
+                            HUNT LOADOUT
+                        </h2>
+                        
+                        <!-- Anchor Glow behind text to fix "sunken" feel -->
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[50%] bg-scater-neonGreen/10 blur-[60px] -z-10 rounded-full pointer-events-none"></div>
+
+                        <p class="text-slate-400 font-mono text-sm tracking-widest uppercase border-b border-scater-neonGreen/30 pb-4 inline-block mt-2">Essential gear used throughout the journey</p>
+                    </div>
+                    
+                    <!-- Loadout Container (Single Unit) -->
+                    <div class="max-w-6xl mx-auto border border-white/20 bg-white/5 backdrop-blur-sm rounded-xl p-2 relative shadow-2xl">
+                        <!-- Corner Accents -->
+                        <div class="absolute -top-1 -left-1 w-6 h-6 border-t-2 border-l-2 border-scater-neonGreen"></div>
+                        <div class="absolute -top-1 -right-1 w-6 h-6 border-t-2 border-r-2 border-scater-neonGreen"></div>
+                        <div class="absolute -bottom-1 -left-1 w-6 h-6 border-b-2 border-l-2 border-scater-neonGreen"></div>
+                        <div class="absolute -bottom-1 -right-1 w-6 h-6 border-b-2 border-r-2 border-scater-neonGreen"></div>
+
+                        <div id="accessories-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-1"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="faq" class="py-24 bg-scater-bg text-left scrolly-item scrolly-fade-up">
+                <div class="container mx-auto px-6 max-w-5xl">
+                     <h2 class="text-4xl font-display uppercase mb-16 text-center text-white">Event Guide</h2>
+                     <div class="grid md:grid-cols-2 gap-16 text-slate-300">
+                         <div class="space-y-8">
+                             <h3 class="text-2xl font-bold uppercase text-[#8b5cf6] border-b border-white/10 pb-2"> SAFETY & PARTICIPATION</h3>
+                             <div id="safety-list" class="space-y-6"></div>
+                         </div>
+                         <div class="space-y-8">
+                             <h3 class="text-2xl font-bold uppercase text-[#8b5cf6] border-b border-white/10 pb-2"> FAQ</h3>
+                             <div id="faq-accordion" class="space-y-6"></div>
+                         </div>
+                     </div>
+                </div>
+            </section>
+
+            <section id="registration" class="py-32 bg-[#050505] border-t border-scater-neonGreen/20 text-center relative scrolly-item scrolly-scale overflow-hidden">
+                <!-- Background Grid & Noise -->
+                <div class="absolute inset-0 radar-grid opacity-30 pointer-events-none"></div>
+                
+                
+                <!-- Ambient Glow -->
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-scater-neonGreen/5 rounded-full blur-[120px] pointer-events-none"></div>
+
+                <div class="container mx-auto px-6 max-w-4xl relative z-10">
+                    
+                    <!-- Header Text -->
+                    <div class="mb-12">
+                        <span class="font-mono text-scater-neonGreen text-xs tracking-[0.4em] uppercase mb-4 block animate-pulse">
+                            <i class="fa-solid fa-terminal mr-2"></i>Accessing Secure Server
+                        </span>
+                        <h2 class="text-5xl md:text-7xl font-display uppercase text-white drop-shadow-[0_0_20px_rgba(57,255,20,0.4)]">
+                            JOIN THE HUNT
+                        </h2>
+                    </div>
+
+                    <!-- Main Interface Card (HOLOGRAPHIC REDESIGN) -->
+                    <div class="holo-card bg-black/60 backdrop-blur-xl p-8 md:p-16 rounded-sm border border-scater-neonGreen/30 relative text-left shadow-2xl group overflow-hidden">
+                        
+                        <!-- Scanner Line Effect -->
+                        <div class="scanner-line"></div>
+                        <div class="absolute inset-0 bg-gradient-to-b from-scater-neonGreen/5 to-transparent pointer-events-none mix-blend-overlay"></div>
+
+                        <!-- Decorative Corners (HUD Style) - Bright & Crisp -->
+                        <div class="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-scater-neonGreen drop-shadow-[0_0_8px_#39FF14]"></div>
+                        <div class="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-scater-neonGreen drop-shadow-[0_0_8px_#39FF14]"></div>
+                        <div class="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-scater-neonGreen drop-shadow-[0_0_8px_#39FF14]"></div>
+                        <div class="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-scater-neonGreen drop-shadow-[0_0_8px_#39FF14]"></div>
+
+                        <!-- Status Bar -->
+                        <div class="flex justify-between items-center mb-12 border-b border-scater-neonGreen/20 pb-4 font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                            <div class="flex items-center gap-2">
+                                <div class="w-2 h-2 bg-red-500 animate-pulse rounded-full shadow-[0_0_10px_red]"></div>
+                                <span class="text-red-500 font-bold drop-shadow-[0_0_5px_rgba(239,68,68,0.5)]">Slots Critical: 14/50 Remaining</span>
+                            </div>
+                            <div class="text-scater-neonGreen opacity-80">ENCRYPTION: <span class="animate-pulse">ACTIVE</span></div>
+                        </div>
+
+                        <form class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10" onsubmit="return handleRegistration(event)">
+                            
+                            <!-- Full Name -->
+                            <div class="relative group/input">
+                                <label for="fn" class="block text-[10px] font-bold text-scater-neonGreen uppercase mb-2 tracking-[0.2em] font-mono opacity-70 group-focus-within/input:opacity-100 transition-opacity">Operative Name</label>
+                                <input type="text" id="fn" placeholder="ENTER CODENAME" required
+                                    class="w-full bg-transparent border-b border-white/20 text-white px-0 py-3 text-lg focus:outline-none focus:border-scater-neonGreen transition-all placeholder-white/10 font-display uppercase tracking-wider">
+                                <!-- Glowing underline on focus -->
+                                <div class="absolute bottom-0 left-0 h-[1px] w-0 bg-scater-neonGreen shadow-[0_0_15px_#39FF14] transition-all duration-500 group-focus-within/input:w-full"></div>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="relative group/input">
+                                <label for="em" class="block text-[10px] font-bold text-scater-neonGreen uppercase mb-2 tracking-[0.2em] font-mono opacity-70 group-focus-within/input:opacity-100 transition-opacity">Comms Channel</label>
+                                <input type="email" id="em" placeholder="SECURE EMAIL LINK" required
+                                    class="w-full bg-transparent border-b border-white/20 text-white px-0 py-3 text-lg focus:outline-none focus:border-scater-neonGreen transition-all placeholder-white/10 font-display uppercase tracking-wider">
+                                <div class="absolute bottom-0 left-0 h-[1px] w-0 bg-scater-neonGreen shadow-[0_0_15px_#39FF14] transition-all duration-500 group-focus-within/input:w-full"></div>
+                            </div>
+
+                            <!-- Phone -->
+                            <div class="relative group/input">
+                                <label for="ph" class="block text-[10px] font-bold text-scater-neonGreen uppercase mb-2 tracking-[0.2em] font-mono opacity-70 group-focus-within/input:opacity-100 transition-opacity">Direct Line</label>
+                                <input type="tel" id="ph" placeholder="+84 ..." required
+                                    class="w-full bg-transparent border-b border-white/20 text-white px-0 py-3 text-lg focus:outline-none focus:border-scater-neonGreen transition-all placeholder-white/10 font-display uppercase tracking-wider">
+                                <div class="absolute bottom-0 left-0 h-[1px] w-0 bg-scater-neonGreen shadow-[0_0_15px_#39FF14] transition-all duration-500 group-focus-within/input:w-full"></div>
+                            </div>
+
+                            <!-- Territory -->
+                            <div class="relative group/input">
+                                <label for="ci" class="block text-[10px] font-bold text-scater-neonGreen uppercase mb-2 tracking-[0.2em] font-mono opacity-70 group-focus-within/input:opacity-100 transition-opacity">Target Sector</label>
+                                <select id="ci" required
+                                    class="w-full bg-transparent border-b border-white/20 text-white px-0 py-3 text-lg focus:outline-none focus:border-scater-neonGreen transition-all font-display uppercase tracking-wider appearance-none cursor-pointer">
+                                    <option value="" disabled selected hidden>SELECT DEPLOYMENT ZONE</option>
+                                    <option class="bg-black text-white">SEC-01: MADRID (CONCRETE JUNGLE)</option>
+                                    <option class="bg-black text-white">SEC-02: BARCELONA (COASTAL ABYSS)</option>
+                                    <option class="bg-black text-white">SEC-03: BILBAO (MOUNTAIN PEAK)</option>
+                                </select>
+                                <div class="absolute right-0 top-[40px] pointer-events-none text-scater-neonGreen text-xs animate-bounce"><i class="fa-solid fa-caret-down"></i></div>
+                                <div class="absolute bottom-0 left-0 h-[1px] w-0 bg-scater-neonGreen shadow-[0_0_15px_#39FF14] transition-all duration-500 group-focus-within/input:w-full"></div>
+                            </div>
+
+                            <!-- Rank -->
+                            <div class="relative group/input">
+                                <label for="lv" class="block text-[10px] font-bold text-scater-neonGreen uppercase mb-2 tracking-[0.2em] font-mono opacity-70 group-focus-within/input:opacity-100 transition-opacity">Skill Level</label>
+                                <select id="lv" required
+                                    class="w-full bg-transparent border-b border-white/20 text-white px-0 py-3 text-lg focus:outline-none focus:border-scater-neonGreen transition-all font-display uppercase tracking-wider appearance-none cursor-pointer">
+                                    <option value="" disabled selected hidden>SELECT CLEARANCE</option>
+                                    <option class="bg-black text-white">LVL 1: SCAVENGER</option>
+                                    <option class="bg-black text-white">LVL 2: HUNTER</option>
+                                    <option class="bg-black text-white">LVL 3: APEX PREDATOR</option>
+                                </select>
+                                <div class="absolute right-0 top-[40px] pointer-events-none text-scater-neonGreen text-xs animate-bounce"><i class="fa-solid fa-caret-down"></i></div>
+                                <div class="absolute bottom-0 left-0 h-[1px] w-0 bg-scater-neonGreen shadow-[0_0_15px_#39FF14] transition-all duration-500 group-focus-within/input:w-full"></div>
+                            </div>
+
+                            <!-- Mission Type -->
+                            <div class="relative group/input">
+                                <label for="pa" class="block text-[10px] font-bold text-scater-neonGreen uppercase mb-2 tracking-[0.2em] font-mono opacity-70 group-focus-within/input:opacity-100 transition-opacity">Objective</label>
+                                <select id="pa" required
+                                    class="w-full bg-transparent border-b border-white/20 text-white px-0 py-3 text-lg focus:outline-none focus:border-scater-neonGreen transition-all font-display uppercase tracking-wider appearance-none cursor-pointer">
+                                    <option value="" disabled selected hidden>SELECT PROFILE</option>
+                                    <option value="yes" class="bg-black text-white">COMBAT (COMPETITOR)</option>
+                                    <option value="no" class="bg-black text-white">RECON (SPECTATOR)</option>
+                                </select>
+                                <div class="absolute right-0 top-[40px] pointer-events-none text-scater-neonGreen text-xs animate-bounce"><i class="fa-solid fa-caret-down"></i></div>
+                                <div class="absolute bottom-0 left-0 h-[1px] w-0 bg-scater-neonGreen shadow-[0_0_15px_#39FF14] transition-all duration-500 group-focus-within/input:w-full"></div>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <div class="md:col-span-2 mt-10 relative">
+                                <button type="submit" class="w-full py-6 bg-scater-neonGreen text-black font-display font-bold uppercase text-2xl tracking-[0.25em] 
+                                    hover:bg-white hover:text-black hover:shadow-[0_0_40px_rgba(57,255,20,0.8)] transition-all duration-300 transform hover:-translate-y-1 rounded-sm relative overflow-hidden group clip-path-polygon">
+                                    <span class="relative z-10 flex items-center justify-center gap-4">
+                                        <i class="fa-solid fa-crosshairs animate-spin-slow"></i> 
+                                        CONFIRMATION
+                                        <i class="fa-solid fa-crosshairs animate-spin-slow"></i>
+                                    </span>
+                                    <!-- Scan sweep inside button -->
+                                    <div class="absolute top-0 left-0 w-full h-full bg-white/40 transform -skew-x-45 -translate-x-[200%] group-hover:animate-shimmer"></div>
+                                </button>
+                                <p class="text-[9px] text-slate-500 font-mono mt-4 uppercase tracking-widest opacity-60">
+                                    <i class="fa-solid fa-triangle-exclamation text-yellow-500 mr-1"></i> By proceeding, operative accepts all risks of the Predatory Hunt protocol.
+                                </p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Hidden SVG Filter -->
+        <svg style="visibility: hidden; position: absolute;" width="0" height="0" xmlns="http://www.w3.org/2000/svg" version="1.1">
+            <defs>
+                <filter id="goo">
+                    <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur" />    
+                    <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9" result="goo" />
+                    <feComposite in="SourceGraphic" in2="goo" operator="atop"/>
+                </filter>
+            </defs>
+        </svg>
+
+        <!-- DETAILED VIEWS -->
+        <div id="detail-view" class="view-hidden pt-24 pb-40 min-h-screen bg-scater-bg text-left text-white text-left">
+            <div class="container mx-auto px-6">
+                 <button onclick="switchView('home')" class="mb-10 flex items-center text-slate-400 hover:text-[#8b5cf6] font-bold text-xs uppercase group"><i class="fa-solid fa-arrow-left mr-4 group-hover:-translate-x-1 transition-transform"></i> <span>Back to Home</span></button>
+                 <div id="detail-content" class="fade-in"></div>
+            </div>
+        </div>
+
+        <div id="events-view" class="view-hidden pt-24 pb-40 min-h-screen bg-scater-bg text-left text-white text-left">
+            <div class="container mx-auto px-6">
+                 <button onclick="switchView('home')" class="mb-10 flex items-center text-slate-400 hover:text-[#8b5cf6] font-bold text-xs uppercase group"><i class="fa-solid fa-arrow-left mr-4 group-hover:-translate-x-1 transition-transform"></i> <span>Back to Home</span></button>
+                 <div id="city-detail-content" class="fade-in text-left"></div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER - REDESIGNED: COMMAND CENTER THEME -->
+    <footer class="relative bg-[#050505] border-t border-scater-neonGreen/30 text-white overflow-hidden pt-20 pb-10">
+        <!-- Background Tech Elements -->
+        <div class="absolute inset-0 radar-grid opacity-20 pointer-events-none"></div>
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[1px] bg-gradient-to-r from-transparent via-scater-neonGreen to-transparent shadow-[0_0_15px_#39FF14]"></div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid md:grid-cols-4 gap-12 mb-16 text-left">
+                <!-- Brand -->
+                <div class="md:col-span-2">
+                    <h2 class="text-6xl font-display uppercase leading-none mb-4 text-transparent bg-clip-text bg-gradient-to-r from-white to-slate-500">
+                        SCATERS
+                    </h2>
+                    <p class="text-scater-neonGreen font-mono text-xs tracking-[0.2em] mb-6">
+                        <i class="fa-solid fa-signal mr-2 animate-pulse"></i> LIVE TRANSMISSION ACTIVE
+                    </p>
+                    <p class="text-slate-400 text-sm max-w-md font-light leading-relaxed">
+                        The streets are calling. The prey is waiting. Join the elite ranks of the Raptor squad and dominate the Spanish concrete.
+                    </p>
+                </div>
+
+                <!-- Navigation (Mission Control) -->
+                <div>
+                    <h4 class="text-scater-gold font-bold uppercase text-xs tracking-[0.2em] mb-6 border-b border-white/10 pb-2 w-fit">Mission Control</h4>
+                    <ul class="space-y-3 text-sm text-slate-400">
+                        <li><a href="#" class="hover:text-scater-neonGreen transition-colors flex items-center gap-2"><i class="fa-solid fa-caret-right text-[10px]"></i> The Tour</a></li>
+                        <li><a href="#collection" class="hover:text-scater-neonGreen transition-colors flex items-center gap-2"><i class="fa-solid fa-caret-right text-[10px]"></i> Weapons Cache</a></li>
+                        <li><a href="#playbook" class="hover:text-scater-neonGreen transition-colors flex items-center gap-2"><i class="fa-solid fa-caret-right text-[10px]"></i> Mission Brief</a></li>
+                        <li><a href="#registration" class="hover:text-scater-neonGreen transition-colors flex items-center gap-2"><i class="fa-solid fa-caret-right text-[10px]"></i> Enlist Now</a></li>
+                    </ul>
+                </div>
+
+                <!-- Social / Contact (Frequency) -->
+                <div>
+                    <h4 class="text-scater-gold font-bold uppercase text-xs tracking-[0.2em] mb-6 border-b border-white/10 pb-2 w-fit">Secure Channels</h4>
+                    <div class="flex gap-4 mb-6">
+                        <a href="#" class="w-10 h-10 border border-white/20 rounded flex items-center justify-center hover:bg-scater-neonGreen hover:text-black hover:border-scater-neonGreen transition-all group">
+                            <i class="fa-brands fa-instagram group-hover:scale-110 transition-transform"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 border border-white/20 rounded flex items-center justify-center hover:bg-scater-neonGreen hover:text-black hover:border-scater-neonGreen transition-all group">
+                            <i class="fa-brands fa-tiktok group-hover:scale-110 transition-transform"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 border border-white/20 rounded flex items-center justify-center hover:bg-scater-neonGreen hover:text-black hover:border-scater-neonGreen transition-all group">
+                            <i class="fa-brands fa-youtube group-hover:scale-110 transition-transform"></i>
+                        </a>
+                    </div>
+                    <div class="text-[10px] text-slate-500 font-mono">
+                        SIGNAL STRENGTH: 100%<br>
+                        ENCRYPTION: AES-256
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center text-[10px] text-slate-500 uppercase tracking-widest">
+                <p>&copy; 2026 SCATERS UK. ALL RIGHTS RESERVED.</p>
+                <div class="flex gap-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Protocol</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Engagement</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPT -->
+    <script>
+        let currentModelIndex = 0; // Fix ReferenceError
+
+        const appData = {
+            // UPDATED PRODUCT DATA WITH DETAILED INFO
+            products: [
+                { 
+                    id: 0, 
+                    class: "particles-eagle", 
+                    splatter: "splatter-eagle", 
+                    name: "The Eagle", 
+                    nickname: "Air Control Deck", 
+                    imgs: ["https://i.postimg.cc/MTG3LCmy/Raptor-Deck-White-Background.png", "https://i.postimg.cc/c1V6YvNW/Cobra-Deck-Raptor-Edit.png"], 
+                    primaryKeyword: "big air skateboard deck",
+                    story: "Sky Dominator", 
+                    philosophy: "Designed for riders who take the hunt off the ground. Optimized for aerial stability and confident take-offs, this deck performs best in high-risk, high-reward environments. Eagle riders thrive on height, hang time, and controlled landings, pushing limits where mistakes are costly. This is a deck for those who choose altitude over safety.", 
+                    specs: ["Material: Aerospace Grade Canadian Maple", "Size: 8.0\" (Balanced)", "Tech: Hollow Core (-20% Weight)"], 
+                    bestFor: "Air tricks & big features",
+                    terrain: "Gaps, ramps, big air setups",
+                    styleTags: ["Height", "Control", "Courage"]
+                },
+                { 
+                    id: 1, 
+                    class: "particles-panther", 
+                    splatter: "splatter-panther", 
+                    name: "The Panther", 
+                    nickname: "Street Precision Deck", 
+                    imgs: ["https://i.postimg.cc/0jRWNzqw/Panther-Deck-Collection.png", "https://i.postimg.cc/KvJDrXxp/Panther-Raptor-Deck-SCATERS-RAPTOR.png"], 
+                    primaryKeyword: "street skateboard deck",
+                    story: "Shadow Hunter", 
+                    philosophy: "Built for riders who dominate technical street environments. Designed for precision, control, and stealth-like execution, this deck excels in tight urban spaces where accuracy matters more than speed. Its responsive shape allows quick adjustments on rails, ledges, and stair sets. Panther riders rely on timing, balance, and clean landings rather than brute force.", 
+                    specs: ["Material: Carbon-Infused plywood", "Size: 7.75\" (Easy flips)", "Bounce: Extra High Pop"], 
+                    bestFor: "Technical street skating",
+                    terrain: "Rails, stairs, ledges",
+                    styleTags: ["Precision", "Control", "Stealth"]
+                },
+                { 
+                    id: 2, 
+                    class: "particles-bull", 
+                    splatter: "splatter-bull", 
+                    name: "The Bull", 
+                    nickname: "Power Impact Deck", 
+                    imgs: ["https://i.postimg.cc/R09wMpC6/Bull-Deck-White-Floor.png", "https://i.postimg.cc/25vWtgNk/Bull-Deck-Raptor-Text.png"], 
+                    primaryKeyword: "durable skateboard deck",
+                    story: "Ground Breaker", 
+                    philosophy: "Delivers raw strength and impact resistance for heavy terrain. Built to absorb hard landings and aggressive approaches, this deck suits riders who attack stairs, drops, and obstacles head-on. Bull is less about finesse and more about domination — breaking through terrain rather than avoiding it.", 
+                    specs: ["Material: Reinforced Oak-Maple", "Size: 8.5\" (Firm base)", "Strength: High Impact Resistant"], 
+                    bestFor: "Heavy street & drops",
+                    terrain: "Stairs, gaps, rough urban spots",
+                    styleTags: ["Power", "Impact", "Aggression"]
+                },
+                { 
+                    id: 3, 
+                    class: "particles-shark", 
+                    splatter: "splatter-shark", 
+                    name: "The Shark", 
+                    nickname: "Bowl & Flow Deck", 
+                    imgs: ["https://i.postimg.cc/0jgZK7Gn/Shark-Deck-Raptor-Banner.png", "https://i.postimg.cc/TYfX5b3C/Shark-Deck-SCATERS-(Straight).png"], 
+                    primaryKeyword: "bowl skateboard deck",
+                    story: "Flow Machine", 
+                    philosophy: "Engineered for speed, flow, and continuous motion. Built to maintain momentum through deep bowls and curved terrain, this deck supports aggressive carving and smooth transitions without losing stability. It rewards riders who can keep pressure high and movement constant. Shark is about control at speed, not hesitation.", 
+                    specs: ["Material: Glossy Marine Epoxy", "Size: 8.25\" (Medium-Large)", "Wheels: Soft High-Rebound"], 
+                    bestFor: "Bowl & transition skating",
+                    terrain: "Bowls, pools, flow parks",
+                    styleTags: ["Speed", "Fluidity", "Pressure"]
+                },
+                { 
+                    id: 4, 
+                    class: "particles-snake", 
+                    splatter: "splatter-snake", 
+                    name: "The Snake", 
+                    nickname: "Adaptive Street Deck", 
+                    imgs: ["https://i.postimg.cc/T3dD6fBL/Raptor-Skateboard-Deck.png", "https://i.postimg.cc/SRjNBzYr/Cobra-Deck-Raptor-Collection.png"], 
+                    primaryKeyword: "flexible street skateboard",
+                    story: "Flex Assassin", 
+                    philosophy: "Made for adaptability and quick reactions. Lighter and more flexible in feel, this deck supports fast directional changes and creative lines. Snake riders rely on timing and positioning, striking opportunities when terrain opens up. It is the most versatile option in unpredictable street environments.", 
+                    specs: ["Material: Flex-Core Maple", "Size: 8.0\"", "Nose/Tail: High Angle Maneuver"], 
+                    bestFor: "Adaptive street riding",
+                    terrain: "Mixed urban terrain",
+                    styleTags: ["Agility", "Flexibility", "Strategy"]
+                }
+            ],
+            // ... (accessories, cities, tricks, safety, faq data remains same)
+            accessories: [
+                { name: "Tour T-Shirt", imgs: ["https://i.postimg.cc/MTnt5Wd1/TEE-Black-Logo.png", "https://i.postimg.cc/FHZ45ZmV/SCATERS-TEE-Squirrel-Logo.png"] },
+                { name: "Pro Headphones", imgs: ["https://i.postimg.cc/FzmdRpfM/Headphones-Vertical-Stripe-Pattern.png", "https://i.postimg.cc/445nPzHf/Headphones-Navy-Squirrel-Logo.png"] },
+                { name: "Heritage Cap", imgs: ["https://i.postimg.cc/N0qgBM2z/White-Snapback-Cap.png", "https://i.postimg.cc/SRzTSy9b/Curved-Brim-Baseball-Cap.png"] },
+                { name: "Urban Backpack", imgs: ["https://i.postimg.cc/SRvh5Nhb/Backpack-Skateboard-Pattern-(1).png", "https://i.postimg.cc/FzqMpWjn/Backpack-Minimalist-Squirrel.png"] }
+            ],
+            cities: [
+                { 
+                    id: 'mad', name: "Madrid", challenge: "The Concrete Jungle", 
+                    description: "Objective: Conquer towering stairs. Gameplay: Panther & Bull territory - Stealth & Strike. Challenge: Technical Street Skating.",
+                    // UPDATED DATE: Spring Equinox Start
+                    date: "MAR 21", venue: "Madrid Río", 
+                    img: "https://i.postimg.cc/pX60LH3x/Madrid-Stage-Background.png", 
+                    host: { name: "Jaime Mateu", title: "The Panther", img: "https://i.pravatar.cc/150?u=a042581f4e29026024d", experience: "12 Years Pro", social: "250K Followers" }, location_map: { label: "Predator Zone: Street" }, 
+                    plan: [{ time: "Objective", title: "Conquer", desc: "Towering stairs & cold iron rails." }, { time: "Gameplay", title: "Stealth & Strike", desc: "Precise street techniques." }, { time: "Challenge", title: "Technical", desc: "Smallest error lets the prey escape." }] 
+                },
+                { 
+                    id: 'bcn', name: "Barcelona", challenge: "The Coastal Abyss", 
+                    description: "Objective: Master the curve of bowls. Gameplay: The Shark dominates - Deadly Agility & Constant Speed.",
+                    // UPDATED DATE: Mid-Spring
+                    date: "APR 11", venue: "Mar Bella", 
+                    img: "https://images.unsplash.com/photo-1583422409516-2895a77efded?q=80&w=1200", 
+                    host: { name: "Danny Leon", title: "The Shark", img: "https://i.pravatar.cc/150?u=a042581f4e29026704d", experience: "15 Years Pro", social: "300K Followers" }, location_map: { label: "Predator Zone: Water" }, 
+                    plan: [{ time: "Objective", title: "Mastery", desc: "Curvature of coastal bowls." }, { time: "Gameplay", title: "Ocean Assassin", desc: "Corner prey with high speed." }, { time: "Challenge", title: "Fluidity & Speed", desc: "Relentless movement." }] 
+                },
+                { 
+                    id: 'bil', name: "Bilbao", challenge: "The Mountain Peak", 
+                    description: "Objective: Defy gravity. Gameplay: Eagle territory - Aerial Combat. Challenge: Elite Air Tricks.",
+                    // UPDATED DATE: Late Spring Peak
+                    date: "MAY 02", venue: "Bilbao Arena", 
+                    img: "https://i.postimg.cc/Xqv8nH8f/Bilbao-Stage-Background.png", 
+                    host: { name: "Adria Da Silva", title: "The Eagle", img: "https://i.pravatar.cc/150?u=a04258114e29026302d", experience: "10 Years Pro", social: "150K Followers" }, location_map: { label: "Predator Zone: Air" }, 
+                    plan: [{ time: "Objective", title: "Defy Limits", desc: "Northern highland gravity." }, { time: "Gameplay", title: "Aerial Combat", desc: "Only high flyers survive." }, { time: "Challenge", title: "Elite Air", desc: "Bravery & air control." }] 
+                }
+            ],
+            tricks: [ { icon: "fa-wind", title: "Air & Launch", desc: "High-flying maneuvers." }, { icon: "fa-rotate", title: "Technical Flips", desc: "Precision rotations." }, { icon: "fa-grip-lines", title: "Grind & Slides", desc: "Dominating rails." } ],
+            safety: [ 
+                { title: "Zone Management", desc: "The event is professionally managed with clearly defined performance and public zones." }, 
+                { title: "Mandatory Gear", desc: "Protective gear is required for all riders entering activity areas." }, 
+                { title: "Medical Support", desc: "On-site staff and first-aid support are available throughout the event." },
+                { title: "Skill Adaptation", desc: "Participation is voluntary and adapted to different skill levels." },
+                { title: "Weather Protocols", desc: "Activities may be adjusted for safety or weather conditions." }
+            ],
+            faq: [ 
+                { q: "Do I need skateboarding experience to attend?", a: "No. The roadshow is designed for the general public and non-skaters." }, 
+                { q: "Can beginners participate?", a: "Yes. Beginner-friendly and guided activities are available." },
+                { q: "Is protective gear mandatory?", a: "Yes, for riders. Not required for spectators." },
+                { q: "Is this a competition?", a: "No. It is a performance roadshow with optional challenges." },
+                { q: "Is the event free to attend?", a: "Public access is free. Some activities or merchandise may require registration or purchase." }
+            ]
+        };
+
+        function splitTitleLetters(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            const text = el.innerText;
+            el.innerHTML = text.split('').map((char, i) => `<span class="letter-span" style="transition-delay: ${i * 0.05}s">${char === ' ' ? '&nbsp;' : char}</span>`).join('');
+        }
+
+        function renderGrid() {
+            const grid = document.getElementById('product-grid');
+            if (!grid) return;
+            
+            // ACCORDION LAYOUT: FULL BLEED IMAGE + VERTICAL TEXT FOR CLARITY
+            grid.innerHTML = appData.products.map((p, i) => `
+                <div class="group relative flex-1 hover:flex-[4] overflow-hidden bg-[#0a0a0a] cursor-pointer border-r border-white/10 xray-card 
+                            transition-[flex-grow] duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] 
+                            board-reveal-item flex flex-col" 
+                            style="transition-delay: ${i * 150}ms;"
+                            onclick="showProductDetail(${i})">
+                    
+                    <!-- FULL HEIGHT IMAGE CONTAINER (Tràn Vin) -->
+                    <div class="relative w-full h-full z-10">
+                        
+                        <!-- STATE 1: DEFAULT IMAGE (FULL BLEED) -->
+                        <div class="absolute inset-0 transition-all duration-500 group-hover:opacity-0">
+                            <!-- Image fills entire space (object-cover) -->
+                            <img src="${p.imgs[0]}" alt="${p.name} skateboard deck" class="h-full w-full object-cover object-center filter grayscale-[0.3] contrast-110 brightness-90 transition-transform duration-700 transform scale-100">
+                            
+                            <!-- Strong Gradient for Text Contrast -->
+                            <div class="absolute bottom-0 left-0 w-full h-3/4 bg-gradient-to-t from-black via-black/50 to-transparent opacity-90"></div>
+                        </div>
+
+                        <!-- STATE 2: HOVER IMAGE (FULL BLEED ZOOM) -->
+                        <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-500 ease-out delay-75">
+                            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-scater-gold/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 scale-150 mix-blend-overlay z-10"></div>
+                            <img src="${p.imgs[0]}" class="h-full w-full object-cover object-center filter saturate-125 brightness-110 transform scale-110 transition-all duration-1000">
+                             <!-- Darker Gradient overlay on hover -->
+                            <div class="absolute bottom-0 left-0 w-full h-full bg-gradient-to-t from-black via-black/60 to-transparent z-20"></div>
+                        </div>
+                    </div>
+
+                    <!-- === TEXT LABELS === -->
+                    
+                    <!-- VERTICAL LABEL (Default State - Ensures Full Visibility) -->
+                    <!-- Writing mode vertical ensures long names like PANTHER fit perfectly in narrow columns -->
+                    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 z-30 transition-all duration-300 group-hover:opacity-0 group-hover:translate-y-10 pointer-events-none w-full flex justify-center items-end h-[60%]">
+                        <span class="font-display text-4xl md:text-5xl text-white tracking-[0.15em] uppercase drop-shadow-xl whitespace-nowrap"
+                              style="writing-mode: vertical-rl; text-orientation: mixed; text-shadow: 0 5px 20px rgba(0,0,0,1);">
+                            ${p.name.replace('The ', '')}
+                        </span>
+                    </div>
+
+                    <!-- HOVER TEXT REVEAL (Expanded State - Horizontal & Detailed) -->
+                    <div class="absolute bottom-0 left-0 w-full pb-10 px-6 z-40 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 delay-100 ease-out flex flex-col justify-end items-center text-center pointer-events-none">
+                        <span class="text-scater-neonGreen font-bold tracking-[0.3em] text-[10px] uppercase mb-2 opacity-100 bg-black/80 px-3 py-1 rounded backdrop-blur-md border border-scater-neonGreen/30">${p.nickname}</span>
+                        <h3 class="text-5xl md:text-7xl font-display text-white uppercase leading-none drop-shadow-2xl tracking-tighter mb-4">${p.name}</h3>
+                        
+                        <!-- VIEW DETAILS BUTTON -->
+                        <div class="h-10 flex items-center pointer-events-auto">
+                            <span class="inline-block border border-white/30 text-white text-[10px] font-bold uppercase tracking-[0.2em] px-6 py-2 rounded-sm bg-white/5 backdrop-blur-sm group-hover:bg-scater-neonGreen group-hover:text-black group-hover:border-scater-neonGreen transition-all duration-300 shadow-lg">
+                                View Details
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <!-- NUMBERING -->
+                    <div class="absolute top-4 right-4 z-20 pointer-events-none">
+                        <span class="font-display text-6xl text-transparent text-stroke-1 opacity-50 group-hover:opacity-100 group-hover:text-white group-hover:drop-shadow-[0_0_15px_rgba(255,255,255,0.5)] transition-all duration-500">0${i+1}</span>
+                    </div>
+                </div>
+            `).join('');
+
+            // Add Mouse Move Listeners for X-Ray
+            const cards = document.querySelectorAll('.xray-card');
+            cards.forEach(card => {
+                card.addEventListener('mousemove', function(e) {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    card.style.setProperty('--x', x + 'px');
+                    card.style.setProperty('--y', y + 'px');
+                });
+            });
+        }
+
+        function renderCityCards() {
+            const grid = document.getElementById('city-cards-grid');
+            if (!grid) return;
+            grid.innerHTML = appData.cities.map((c, i) => `
+                <div class="relative card-wrapper mt-8 cursor-pointer group event-card-container" onclick="showEventDetail('${c.id}')">
+                    <!-- Top Badge -->
+                    <div class="stage-badge bg-black/90 backdrop-blur border border-scater-teal text-scater-teal shadow-[0_0_10px_rgba(45,212,191,0.3)]">STAGE 0${i + 1}</div>
+                    
+                    <div class="event-card-premium shadow-2xl border border-white/20 group-hover:border-scater-neonGreen/80 group-hover:shadow-[0_0_30px_rgba(57,255,20,0.15)] overflow-hidden relative transition-all duration-500" style="background-image: url('${c.img}'); height: 520px;">
+                        <!-- Dark Overlay Gradient -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent opacity-90 z-0"></div>
+                        
+                        <!-- Parallax BG Layer -->
+                        <div class="event-bg-layer opacity-60 mix-blend-overlay transition-transform duration-100" style="background-image: url('${c.img}')"></div>
+                        
+                        <!-- Content -->
+                        <div class="relative z-10 w-full flex flex-col items-center justify-end h-full pb-8 event-card-content transition-transform duration-500 group-hover:translate-y-[-5px]">
+                            
+                            <!-- Date Badge -->
+                            <div class="mb-4 px-4 py-1 border border-scater-gold/30 rounded-full bg-black/40 backdrop-blur-sm group-hover:border-scater-gold group-hover:bg-scater-gold/10 transition-all">
+                                <span class="text-scater-gold text-[10px] font-bold uppercase tracking-[0.3em]">${c.date}</span>
+                            </div>
+
+                            <!-- City Name (Big) -->
+                            <h4 class="text-6xl md:text-7xl font-display text-white uppercase leading-[0.8] mb-2 drop-shadow-2xl text-center tracking-tighter group-hover:text-scater-neonGreen/90 transition-colors duration-500">${c.name}</h4>
+                            
+                            <!-- Specific Location -->
+                            <div class="relative mb-8 group-hover:scale-105 transition-transform duration-500">
+                                <p class="text-xl md:text-2xl font-serif italic text-white/80 group-hover:text-scater-neonGreen tracking-wider relative z-10 px-6 py-2 transition-all duration-500">
+                                    ${c.challenge}
+                                </p>
+                            </div>
+
+                            <!-- Venue Line with decorative lines -->
+                            <div class="flex items-center gap-3 mb-8 opacity-80 group-hover:opacity-100 transition-opacity">
+                                <div class="w-8 h-[1px] bg-scater-teal/50 group-hover:bg-scater-teal transition-colors"></div>
+                                <p class="text-slate-200 text-[10px] font-bold tracking-[0.25em] uppercase flex items-center gap-2">
+                                    <i class="fa-solid fa-location-dot text-[10px] text-scater-teal animate-pulse"></i> ${c.venue}
+                                </p>
+                                <div class="w-8 h-[1px] bg-scater-teal/50 group-hover:bg-scater-teal transition-colors"></div>
+                            </div>
+
+                            <!-- Custom Button: STARTS GREEN NEON -->
+                            <button onclick="showEventDetail('${c.id}')" class="btn-scratch w-full max-w-[220px] py-4 text-[12px] font-bold tracking-[0.25em] 
+                                border-2 border-scater-neonGreen bg-scater-neonGreen text-black backdrop-blur-sm
+                                flash-btn
+                                transition-all duration-300 shadow-lg group-hover:scale-105">
+                                ENTER ZONE
+                            </button>
+                        </div>
+                        
+                        <!-- Inner Decorative Border -->
+                        <div class="absolute inset-4 border border-white/0 group-hover:border-white/10 transition-all duration-700 pointer-events-none rounded-sm"></div>
+                    </div>
+                </div>`).join('');
+            
+            // ADD PARALLAX JS LOGIC AFTER RENDERING
+            document.querySelectorAll('.event-card-premium').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    
+                    // Rotate X and Y
+                    const rotateX = (centerY - y) / 15; // Slower rotation
+                    const rotateY = (x - centerX) / 15;
+
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+                    
+                    // Parallax background (opposite direction)
+                    const bg = card.querySelector('.event-bg-layer');
+                    if(bg) bg.style.transform = `scale(1.1) translateX(${(centerX - x) / 25}px) translateY(${(centerY - y) / 25}px)`;
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0)';
+                    const bg = card.querySelector('.event-bg-layer');
+                    if(bg) bg.style.transform = 'scale(1.0) translate(0, 0)';
+                });
+            });
+        }
+
+        function renderAccessories() {
+            const grid = document.getElementById('accessories-grid');
+            if (!grid) return;
+            
+            // Define roles mapping based on index
+            const roles = [
+                { type: "Base Layer", icon: "fa-shirt", code: "EQ-01" },
+                { type: "Audio Focus", icon: "fa-headphones", code: "EQ-02" },
+                { type: "Headwear", icon: "fa-hat-cowboy", code: "EQ-03" },
+                { type: "Storage", icon: "fa-suitcase", code: "EQ-04" }
+            ];
+
+            grid.innerHTML = appData.accessories.map((a, i) => `
+                <div class="group relative bg-[#080808] border-r border-b border-white/10 h-[500px] flex flex-col justify-between overflow-hidden hover:bg-[#0c0c0c] transition-colors duration-300">
+                    
+                    <!-- Hover Highlight -->
+                    <div class="absolute inset-0 bg-scater-neonGreen/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
+
+                    <!-- Top Bar: Tech Specs -->
+                    <div class="flex justify-between items-center p-6 z-10 border-b border-white/5">
+                        <span class="font-mono text-scater-neonGreen text-[10px] tracking-widest">${roles[i].code}</span>
+                        <div class="flex items-center gap-2 text-slate-500 text-[10px] uppercase font-bold">
+                            <i class="fa-solid ${roles[i].icon}"></i>
+                            <span>${roles[i].type}</span>
+                        </div>
+                    </div>
+
+                    <!-- Main Image Area -->
+                    <div class="relative flex-1 flex items-center justify-center p-8 group-hover:p-4 transition-all duration-500">
+                        <!-- Glow -->
+                        <div class="absolute w-[60%] h-[60%] bg-white/5 rounded-full blur-[60px] group-hover:bg-scater-neonGreen/10 transition-colors"></div>
+                        
+                        <!-- Image -->
+                        <img id="accessory-img-${i}" src="${a.imgs[0]}" 
+                            class="w-full h-full object-contain filter grayscale-[0.5] contrast-125 brightness-90 drop-shadow-2xl transform group-hover:scale-110 group-hover:grayscale-0 group-hover:brightness-110 transition-all duration-500 ease-out">
+                    </div>
+
+                    <!-- Bottom Bar: Action -->
+                    <div class="p-6 z-10 relative overflow-hidden">
+                        <div class="transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                            <h4 class="font-display text-3xl text-white uppercase leading-none mb-1 group-hover:text-scater-neonGreen transition-colors">${a.name}</h4>
+                            <div class="flex justify-between items-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100 mt-3">
+                                <span class="text-[9px] text-white font-mono uppercase tracking-widest bg-white/10 px-2 py-1 rounded">View Specs</span>
+                                <i class="fa-solid fa-arrow-right -rotate-45 text-white"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderContent() {
+            const tricksEl = document.getElementById('tricks-grid');
+            if (tricksEl) tricksEl.innerHTML = appData.tricks.map(t => `<div class="trick-card-manual p-4 rounded-lg flex items-center gap-4 text-white text-left"><div class="w-10 h-10 bg-[#8b5cf6]/10 rounded-full flex items-center justify-center text-scater-teal text-lg text-left"><i class="fa-solid ${t.icon}"></i></div><div><h4 class="font-bold uppercase text-sm text-left text-white">${t.title}</h4><p class="text-slate-500 text-[10px] text-left text-white">${t.desc}</p></div></div>`).join('');
+            const safetyEl = document.getElementById('safety-list');
+            if (safetyEl) safetyEl.innerHTML = appData.safety.map(s => `<div class="bg-scater-card p-6 rounded border-l-4 border-scater-gold shadow-sm text-left text-white text-left border border-white/5"><h4 class="font-bold uppercase text-sm mb-2 text-white text-left"><i class="fa-solid fa-shield-halved mr-2 text-white text-left"></i>${s.title}</h4><p class="text-slate-400 text-sm text-left text-white">${s.desc}</p></div>`).join('');
+            const faqEl = document.getElementById('faq-accordion');
+            if (faqEl) faqEl.innerHTML = appData.faq.map(f => `<div class="bg-scater-card p-6 rounded border border-white/10 shadow-sm hover:border-scater-teal transition-colors text-left text-white text-left"><h4 class="font-bold uppercase text-sm mb-2 text-white text-left">${f.q}</h4><p class="text-slate-400 text-sm text-left text-white">${f.a}</p></div>`).join('');
+        }
+
+        function switchView(view) {
+            ['home-view', 'detail-view', 'events-view'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('view-hidden'); });
+            const target = document.getElementById(view + '-view');
+            if (target) target.classList.remove('view-hidden');
+            window.scrollTo(0,0);
+        }
+
+        function showProductDetail(idx) {
+            const p = appData.products[idx];
+            const content = document.getElementById('detail-content');
+            if (!content) return;
+            
+            // Generate Style Tags HTML
+            const styleTagsHTML = p.styleTags.map(tag => 
+                `<span class="px-3 py-1 bg-scater-neonGreen/10 border border-scater-neonGreen/30 rounded-full text-[10px] uppercase font-bold text-scater-neonGreen tracking-wider">${tag}</span>`
+            ).join('');
+
+            content.innerHTML = `
+                <div class="grid lg:grid-cols-12 gap-16 items-start text-left text-white animate-in fade-in zoom-in duration-500">
+                    <!-- LEFT: VISUAL -->
+                    <div class="lg:col-span-5 bg-gradient-to-b from-[#1a1a1a] to-[#050505] rounded-2xl p-12 flex justify-center items-center border border-white/10 relative overflow-hidden group">
+                        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-white/5 to-transparent opacity-50"></div>
+                        <img src="${p.imgs[0]}" class="h-[500px] w-auto object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.8)] filter brightness-110 contrast-125 transition-transform duration-700 group-hover:scale-105 group-hover:rotate-2">
+                        
+                        <div class="absolute bottom-6 left-6">
+                             <p class="font-mono text-[9px] text-white/40 uppercase tracking-widest">Model: ${p.name.toUpperCase()}</p>
+                             <p class="font-mono text-[9px] text-white/40 uppercase tracking-widest">Type: ${p.primaryKeyword.toUpperCase()}</p>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT: INTEL -->
+                    <div class="lg:col-span-7 space-y-10">
+                        <div>
+                            <span class="text-scater-gold font-bold tracking-[0.3em] text-xs uppercase mb-2 block border-b border-scater-gold/30 pb-2 w-fit">Weapon Profile</span>
+                            <h1 class="text-6xl md:text-8xl font-display uppercase text-white mb-2 leading-none">${p.name}</h1>
+                            <p class="text-2xl font-serif italic text-scater-neonGreen/80">${p.nickname}</p>
+                        </div>
+
+                        <div class="prose prose-invert max-w-none">
+                            <p class="text-lg text-slate-300 font-light leading-relaxed border-l-4 border-scater-gold pl-6">
+                                "${p.philosophy}"
+                            </p>
+                        </div>
+
+                        <!-- Technical Specs Grid -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
+                            <div class="bg-white/5 p-6 rounded-lg border border-white/10">
+                                <h4 class="font-bold uppercase text-[10px] text-scater-silver mb-4 tracking-widest"><i class="fa-solid fa-microchip mr-2"></i>Technical Specs</h4>
+                                <ul class="space-y-3 text-sm text-slate-300 font-mono">
+                                    ${p.specs.map(s => `<li class="flex items-start gap-2"><span class="text-scater-neonGreen">›</span> ${s}</li>`).join('')}
+                                </ul>
+                            </div>
+                            
+                            <div class="bg-white/5 p-6 rounded-lg border border-white/10">
+                                <h4 class="font-bold uppercase text-[10px] text-scater-silver mb-4 tracking-widest"><i class="fa-solid fa-crosshairs mr-2"></i>Hunt Profile</h4>
+                                <div class="space-y-4">
+                                    <div>
+                                        <span class="block text-[10px] uppercase text-slate-500 mb-1">Best For</span>
+                                        <p class="text-sm font-bold text-white">${p.bestFor}</p>
+                                    </div>
+                                    <div>
+                                        <span class="block text-[10px] uppercase text-slate-500 mb-1">Ideal Terrain</span>
+                                        <p class="text-sm font-bold text-white">${p.terrain}</p>
+                                    </div>
+                                    <div class="pt-2 flex flex-wrap gap-2">
+                                        ${styleTagsHTML}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CTA -->
+                        <div class="pt-8 border-t border-white/10">
+                            <button onclick="switchView('home'); setTimeout(() => document.getElementById('registration').scrollIntoView(), 100);" class="w-full md:w-auto px-12 py-4 bg-scater-gold text-black font-display text-xl uppercase tracking-widest hover:bg-white transition-all shadow-[0_0_20px_rgba(212,175,55,0.3)] hover:shadow-[0_0_40px_rgba(255,255,255,0.4)]">
+                                Select This Weapon
+                            </button>
+                        </div>
+                    </div>
+                </div>`;
+            switchView('detail');
+        }
+
+        function showEventDetail(id) {
+            const index = appData.cities.findIndex(x => x.id === id);
+            const c = appData.cities[index];
+            const content = document.getElementById('city-detail-content');
+            if (!content) return;
+
+            // Determine specific context based on city index
+            let stageContext = "";
+            if (index === 0) stageContext = "Entry point of the hunt. Technical control and ground-level dominance.";
+            else if (index === 1) stageContext = "Speed, flow, and sustained pressure in open terrain.";
+            else stageContext = "Final ascent. Height, risk, and apex-level execution.";
+
+            content.innerHTML = `
+                <div class="grid lg:grid-cols-12 gap-16 items-start text-left text-white text-left animate-in fade-in zoom-in duration-500">
+                    <!-- LEFT COLUMN: CORE INTEL -->
+                    <div class="lg:col-span-5 space-y-12">
+                        <!-- Header -->
+                        <div>
+                            <div class="flex items-center gap-3 mb-4">
+                                <span class="px-3 py-1 bg-scater-neonGreen text-black font-bold text-[10px] uppercase tracking-widest rounded-sm">
+                                    ${c.date} • 2026
+                                </span>
+                                <span class="text-scater-gold text-[10px] font-mono uppercase tracking-widest animate-pulse">
+                                    Status: Incoming
+                                </span>
+                            </div>
+                            <h2 class="text-6xl md:text-7xl font-display uppercase leading-[0.85] text-white mb-4 drop-shadow-2xl">${c.name}</h2>
+                            <p class="text-2xl font-serif italic text-scater-neonGreen mb-6">${c.challenge}</p>
+                            <p class="text-slate-400 text-sm leading-relaxed border-l-2 border-white/20 pl-4">
+                                ${c.description}
+                            </p>
+                        </div>
+
+                        <!-- Host Profile -->
+                        <div class="bg-white/5 border border-white/10 p-6 rounded-xl hover:border-scater-neonGreen/30 transition-colors">
+                            <h4 class="text-xs font-bold uppercase text-scater-gold mb-4 tracking-widest border-b border-white/10 pb-2">Sector Commander</h4>
+                            <div class="flex items-center gap-4">
+                                <img src="${c.host.img}" class="w-16 h-16 rounded-full border-2 border-scater-neonGreen object-cover">
+                                <div>
+                                    <h5 class="font-display text-xl text-white uppercase">${c.host.name}</h5>
+                                    <p class="text-[10px] text-scater-neonGreen uppercase tracking-wider font-bold">${c.host.title}</p>
+                                    <div class="flex gap-4 mt-2 text-[9px] text-slate-400 font-mono">
+                                        <span>EXP: ${c.host.experience}</span>
+                                        <span>REP: ${c.host.social}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Map & Venue -->
+                        <div class="space-y-4">
+                            <h4 class="text-xs font-bold uppercase text-white/50 tracking-widest">Tactical Map</h4>
+                            <div class="aspect-video bg-[#0a0a0a] rounded-xl border border-white/10 relative overflow-hidden group">
+                                <img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?q=80&w=1200" class="absolute inset-0 w-full h-full object-cover opacity-30 grayscale group-hover:opacity-50 transition-opacity duration-700">
+                                <!-- Map UI Elements -->
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <div class="w-24 h-24 border border-scater-neonGreen/30 rounded-full animate-ping absolute opacity-75"></div>
+                                    <div class="w-2 h-2 bg-scater-neonGreen rounded-full relative z-10"></div>
+                                    <i class="fa-solid fa-location-crosshairs text-scater-neonGreen text-3xl absolute opacity-80"></i>
+                                </div>
+                                <div class="absolute bottom-4 left-4 bg-black/80 px-3 py-1 text-[9px] font-mono text-scater-neonGreen border border-scater-neonGreen/30 backdrop-blur-md">
+                                    LOC: ${c.venue}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT COLUMN: MISSION DOSSIER -->
+                    <div class="lg:col-span-7 space-y-12">
+                        <!-- Main Visual -->
+                        <div class="h-[300px] w-full rounded-xl overflow-hidden border border-white/10 relative group">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90 z-10"></div>
+                            <img src="${c.img}" class="w-full h-full object-cover grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-1000 transform group-hover:scale-105">
+                            <div class="absolute bottom-6 left-6 z-20">
+                                <span class="text-scater-gold font-mono text-[10px] uppercase tracking-widest mb-1 block">Operation Objective</span>
+                                <h3 class="font-display text-3xl text-white uppercase tracking-wide">Dominance: ${c.challenge}</h3>
+                            </div>
+                        </div>
+
+                        <!-- EVENT FLOW (5 Phases) -->
+                        <div>
+                            <div class="flex items-center gap-3 mb-8">
+                                <i class="fa-solid fa-stopwatch text-scater-gold animate-pulse"></i>
+                                <h3 class="font-display text-2xl uppercase text-white">Event Flow <span class="text-sm text-slate-500 normal-case ml-2 font-sans font-light tracking-normal">— Spring Offensive Protocol</span></h3>
+                                <div class="h-[1px] flex-1 bg-white/10"></div>
+                            </div>
+
+                            <div class="space-y-8 relative pl-8 border-l border-white/10 ml-3">
+                                <!-- Phase 1 -->
+                                <div class="relative group">
+                                    <div class="absolute -left-[39px] top-0 w-5 h-5 bg-black border-2 border-scater-neonGreen rounded-full flex items-center justify-center text-[8px] text-scater-neonGreen font-bold shadow-[0_0_10px_rgba(57,255,20,0.4)]">01</div>
+                                    <div class="flex justify-between items-baseline mb-1">
+                                        <h4 class="text-scater-neonGreen font-bold uppercase text-sm">Mission Access</h4>
+                                        <span class="text-slate-500 text-[10px] font-mono border border-white/10 px-2 rounded">15 MINS</span>
+                                    </div>
+                                    <p class="text-slate-400 text-sm leading-relaxed font-light">Visitors enter event zone. Introduction to territory-specific mission. Narrative establishment & environmental context.</p>
+                                </div>
+                                
+                                <!-- Phase 2 -->
+                                <div class="relative group">
+                                    <div class="absolute -left-[39px] top-0 w-5 h-5 bg-black border-2 border-white/20 group-hover:border-white rounded-full flex items-center justify-center text-[8px] text-white transition-colors">02</div>
+                                    <div class="flex justify-between items-baseline mb-1">
+                                        <h4 class="text-white font-bold uppercase text-sm">Expert Performance Showcase</h4>
+                                        <span class="text-slate-500 text-[10px] font-mono border border-white/10 px-2 rounded">45 MINS</span>
+                                    </div>
+                                    <p class="text-slate-400 text-sm leading-relaxed font-light">Professional live performances adapted to local terrain. Street precision, high-speed flow, and aerial impact.</p>
+                                </div>
+                                
+                                <!-- Phase 3 -->
+                                <div class="relative group">
+                                    <div class="absolute -left-[39px] top-0 w-5 h-5 bg-black border-2 border-white/20 group-hover:border-white rounded-full flex items-center justify-center text-[8px] text-white transition-colors">03</div>
+                                    <div class="flex justify-between items-baseline mb-1">
+                                        <h4 class="text-white font-bold uppercase text-sm">Open Hunt Experience</h4>
+                                        <span class="text-slate-500 text-[10px] font-mono border border-white/10 px-2 rounded">60 MINS</span>
+                                    </div>
+                                    <p class="text-slate-400 text-sm leading-relaxed font-light">Inclusive public participation. Drills for non-skaters, guided attempts for amateurs, mini-challenges for advanced riders.</p>
+                                </div>
+                                
+                                <!-- Phase 4 -->
+                                <div class="relative group">
+                                    <div class="absolute -left-[39px] top-0 w-5 h-5 bg-black border-2 border-scater-gold rounded-full flex items-center justify-center text-[8px] text-scater-gold shadow-[0_0_10px_rgba(212,175,55,0.4)]">04</div>
+                                    <div class="flex justify-between items-baseline mb-1">
+                                        <h4 class="text-scater-gold font-bold uppercase text-sm">Pro Challenge Session</h4>
+                                        <span class="text-slate-500 text-[10px] font-mono border border-white/10 px-2 rounded">45 MINS</span>
+                                    </div>
+                                    <p class="text-slate-400 text-sm leading-relaxed font-light">Performance peak. Technical execution, terrain domination, style & controlled risk by invited pros.</p>
+                                </div>
+                                
+                                <!-- Phase 5 -->
+                                <div class="relative group">
+                                    <div class="absolute -left-[39px] top-0 w-5 h-5 bg-black border-2 border-white/20 group-hover:border-white rounded-full flex items-center justify-center text-[8px] text-white transition-colors">05</div>
+                                    <div class="flex justify-between items-baseline mb-1">
+                                        <h4 class="text-white font-bold uppercase text-sm">Reward Reveal</h4>
+                                        <span class="text-slate-500 text-[10px] font-mono border border-white/10 px-2 rounded">15 MINS</span>
+                                    </div>
+                                    <p class="text-slate-400 text-sm leading-relaxed font-light">Event-only rewards. Campaign progress update & next stage preview.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- STRATEGIC CONTEXT (Progression & Outcome) -->
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="bg-white/5 p-5 rounded-lg border border-white/10 hover:border-scater-teal/50 transition-colors">
+                                <h4 class="text-scater-teal font-bold uppercase text-[10px] mb-3 tracking-widest border-b border-white/5 pb-2"><i class="fa-solid fa-layer-group mr-2"></i>Stage Progression</h4>
+                                <p class="text-slate-300 text-xs leading-relaxed font-light">
+                                    ${stageContext}
+                                </p>
+                            </div>
+                            <div class="bg-white/5 p-5 rounded-lg border border-white/10 hover:border-scater-teal/50 transition-colors">
+                                <h4 class="text-scater-teal font-bold uppercase text-[10px] mb-3 tracking-widest border-b border-white/5 pb-2"><i class="fa-solid fa-bullseye mr-2"></i>Target Outcome</h4>
+                                <ul class="text-slate-300 text-xs space-y-2 font-light">
+                                    <li>• Accessible, cinematic live experience</li>
+                                    <li>• Meaningful challenges & progression</li>
+                                    <li>• Scalable roadshow continuity</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- CTA -->
+                        <div class="pt-6 border-t border-white/10">
+                            <button onclick="switchView('home'); setTimeout(() => document.getElementById('registration').scrollIntoView(), 100);" class="w-full py-5 bg-scater-neonGreen text-black font-display uppercase text-xl tracking-[0.2em] hover:bg-white transition-all shadow-[0_0_25px_rgba(57,255,20,0.3)] hover:shadow-[0_0_40px_rgba(255,255,255,0.5)] transform hover:-translate-y-1">
+                                DEPLOY TO ${c.name}
+                            </button>
+                        </div>
+                    </div>
+                </div>`;
+            switchView('events');
+        }
+
+        function handleRegistration(e) { 
+            e.preventDefault(); 
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerText;
+            btn.innerText = "REGISTRATION CONFIRMED!";
+            btn.classList.remove('bg-purple-600');
+            btn.classList.add('bg-scater-neonGreen', 'text-black');
+            
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.classList.add('bg-purple-600');
+                btn.classList.remove('bg-scater-neonGreen', 'text-black');
+                e.target.reset();
+            }, 3000);
+            return false; 
+        }
+
+        window.onload = () => {
+
+            renderGrid(); renderCityCards(); renderAccessories(); renderContent();
+            
+            // Cursor Logic
+            const cursor = document.getElementById('sniper-cursor');
+            const mapArea = document.getElementById('hunting-map-container'); // CHANGED: Now specific to the map image container
+            
+            if(mapArea && cursor) {
+                mapArea.addEventListener('mousemove', (e) => {
+                    cursor.style.display = 'block';
+                    cursor.style.left = e.clientX + 'px';
+                    cursor.style.top = e.clientY + 'px';
+                    
+                    // Check for targets (simple hit detection on hover class logic via JS if needed, but CSS handles hover)
+                    // We use e.target to see if we are hovering a pin
+                    if(e.target.closest('.map-target')) {
+                        cursor.classList.add('locked');
+                    } else {
+                        cursor.classList.remove('locked');
+                    }
+                });
+                mapArea.addEventListener('mouseleave', () => {
+                    cursor.style.display = 'none';
+                });
+            }
+
+            setInterval(() => {
+  // rotate model index but respect length of first product by default
+  currentModelIndex = (currentModelIndex + 1);
+
+  // Update products images
+  appData.products.forEach((p, i) => {
+    const imgsLen = p.imgs?.length || 1;
+    const idx = currentModelIndex % imgsLen;
+    const imgEl = document.getElementById(`product-img-${i}`);
+    if (imgEl && p.imgs[idx]) {
+      imgEl.style.opacity = '0';
+      setTimeout(() => { imgEl.src = p.imgs[idx]; imgEl.style.opacity = '1'; }, 150);
+    }
+  });
+
+  // Update accessories images similarly
+  appData.accessories.forEach((a, i) => {
+    const imgsLen = a.imgs?.length || 1;
+    const idx = currentModelIndex % imgsLen;
+    const imgEl = document.getElementById(`accessory-img-${i}`);
+    if (imgEl && a.imgs[idx]) {
+      imgEl.style.opacity = '0';
+      setTimeout(() => { imgEl.src = a.imgs[idx]; imgEl.style.opacity = '1'; }, 150);
+    }
+  });
+}, 3000);
+            // PARALLAX EFFECT FOR COLLECTION HEADER
+            window.addEventListener('scroll', () => {
+                const header = document.getElementById('collection-header-parallax');
+                if (header) {
+                    const speed = 0.3;
+                    const yPos = (window.scrollY - header.offsetTop) * speed;
+                    // Only apply if visible to save performance
+                    if(yPos > -200 && yPos < 200) {
+                        header.style.transform = `translateY(${yPos}px)`;
+                    }
+                }
+            });
+
+            setTimeout(() => {
+                const inkObserver = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('active');
+                        }
+                    });
+                }, { threshold: 0.1, rootMargin: "-10% 0px 0px 0px" });
+
+                const inkSection = document.querySelector('.ink-bleed-section');
+                if (inkSection) inkObserver.observe(inkSection);
+
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('active');
+                            if (entry.target.classList.contains('reveal-deck')) {
+                                entry.target.classList.add('is-visible');
+                            }
+                            // NEW: Trigger board staggered reveal
+                            if (entry.target.classList.contains('board-reveal-item')) {
+                                entry.target.classList.add('is-visible');
+                            }
+                        }
+                    });
+                }, { threshold: 0.15 });
+
+                // ADDED: .glitch-text to the list of observed elements to fix the invisible title issue
+                // ADDED: .board-reveal-item to observe the boards
+                document.querySelectorAll('.scrolly-item, .reveal-deck, #collection-title-anim, .glitch-text, .board-reveal-item').forEach((el) => {
+                    observer.observe(el);
+                });
+            }, 100);
+        };
+    </script> <!-- RAPTOR-AI CHATBOX - paste this BEFORE </body> -->
+<style>
+  /* Chatbox styles (namespaced) */
+  #raptor-chat-container {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 10000;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .raptor-chat-window {
+    width: 380px;
+    max-width: calc(100vw - 48px);
+    height: 500px;
+    background: rgba(5, 5, 5, 0.95);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(57, 255, 20, 0.3);
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8), 0 0 20px rgba(57, 255, 20, 0.1);
+    transform: translateY(20px);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .raptor-chat-window.active {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .raptor-chat-header {
+    padding: 16px;
+    border-bottom: 1px solid rgba(57, 255, 20, 0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(57, 255, 20, 0.03);
+  }
+
+  .raptor-chat-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: transparent;
+  }
+
+  .raptor-chat-footer {
+    padding: 12px 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .raptor-msg {
+    max-width: 85%;
+    padding: 10px 14px;
+    border-radius: 4px;
+    font-size: 13px;
+    line-height: 1.5;
+    word-break: break-word;
+  }
+
+  .raptor-msg-ai {
+    align-self: flex-start;
+    background: rgba(255, 255, 255, 0.03);
+    border-left: 2px solid #39FF14;
+    color: #E2E8F0;
+  }
+
+  .raptor-msg-user {
+    align-self: flex-end;
+    background: #39FF14;
+    color: #000;
+    font-weight: 600;
+  }
+
+  .raptor-chat-trigger {
+    width: 60px;
+    height: 60px;
+    background: #39FF14;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: black;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(57, 255, 20, 0.4);
+    transition: all 0.3s;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+  }
+
+  .raptor-status-dot {
+    width: 8px;
+    height: 8px;
+    background: #39FF14;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 6px;
+    box-shadow: 0 0 8px #39FF14;
+    animation: raptor-pulse-dot 2s infinite;
+  }
+
+  @keyframes raptor-pulse-dot { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
+
+  .raptor-typing { display:flex; gap:6px; align-items:center; }
+  .raptor-dot { width: 6px; height:6px; background:#39FF14; border-radius:50%; animation: raptor-bounce 1.2s infinite; }
+  @keyframes raptor-bounce { 0%,100% { transform: scale(0.3); opacity:0.4 } 50% { transform: scale(1); opacity:1 } }
+</style>
+
+<div id="raptor-chat-container" aria-live="polite">
+  <div class="raptor-chat-window" id="raptor-chat-window" role="region" aria-label="Raptor AI chat">
+    <div class="raptor-chat-header">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span class="raptor-status-dot" aria-hidden="true"></span>
+        <div style="line-height:1;">
+          <div style="color:#39FF14; font-weight:700; font-size:12px;">COMM-LINK: RAPTOR-AI</div>
+          <div style="color:#94a3b8; font-size:10px; text-transform:uppercase;">Status: Live / Encryption Active</div>
+        </div>
+      </div>
+      <button type="button" id="raptor-close-btn" aria-label="Minimize chat" style="background:none; border:none; color:#64748b; cursor:pointer;">
+        <i class="fa-solid fa-minus"></i>
+      </button>
+    </div>
+
+    <div class="raptor-chat-body" id="raptor-chat-body">
+      <div class="raptor-msg raptor-msg-ai" id="raptor-welcome">
+        System online. I am Raptor-AI. Tactical briefing ready. How can I assist you with the 2026 Roadshow or the Predator collection?
+      </div>
+    </div>
+
+    <div class="raptor-chat-footer">
+      <form id="raptor-chat-form" style="display:flex; gap:8px; align-items:center;" autocomplete="off">
+        <input id="raptor-chat-input" type="text" placeholder="Enter command..." aria-label="Enter command"
+               style="flex:1; background:transparent; border:1px solid rgba(255,255,255,0.06); color:white; padding:10px; font-size:13px; border-radius:4px;">
+        <button type="submit" aria-label="Send" title="Send" style="background:none; border:none; color:#39FF14; cursor:pointer; font-size:18px;">
+          <i class="fa-solid fa-paper-plane"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="raptor-chat-trigger" id="raptor-chat-trigger" aria-hidden="false" title="Open Comm-Link">
+    <i class="fa-solid fa-crosshairs" id="raptor-trigger-icon"></i>
+  </div>
+</div>
+
+<script>
+(function () {
+  // Namespaced variables & functions to avoid collisions
+  const apiKey = ""; // <-- put your key here if you want Gemini calls
+  const chatWindow = document.getElementById('raptor-chat-window');
+  const chatTrigger = document.getElementById('raptor-chat-trigger');
+  const triggerIcon = document.getElementById('raptor-trigger-icon');
+  const chatForm = document.getElementById('raptor-chat-form');
+  const chatInput = document.getElementById('raptor-chat-input');
+  const chatBody = document.getElementById('raptor-chat-body');
+  const closeBtn = document.getElementById('raptor-close-btn');
+
+  function safeQuery(fn) {
+    try { fn(); } catch (err) { console.error('RaptorChat error:', err); }
+  }
+
+  function toggleRaptorChat() {
+    if (!chatWindow) return;
+    chatWindow.classList.toggle('active');
+    chatTrigger.classList.toggle('active');
+    triggerIcon.className = chatTrigger.classList.contains('active') ? "fa-solid fa-xmark" : "fa-solid fa-crosshairs";
+    if (chatWindow.classList.contains('active')) {
+      // focus input for keyboard users
+      setTimeout(() => { chatInput.focus(); }, 120);
+    }
+  }
+
+  async function raptorFetchGeminiResponse(userMessage) {
+    const systemPrompt = `You are Raptor-AI, a tactical assistant for Scaters 2026. Respond in English. Keep answers concise.`;
+    if (!apiKey) {
+      // Local fallback reply to avoid runtime failure when no key provided
+      return "Endpoint not configured. Set apiKey to call Gemini or ask me for guidance and I'll reply locally.";
+    }
+    try {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          // follow the simple request shape you used; APIs change over time — check Google's docs if errors occur
+          contents: [{ parts: [{ text: userMessage }] }],
+          systemInstruction: { parts: [{ text: systemPrompt }] },
+        })
+      });
+      const data = await res.json();
+      // Defensive access (fields may differ)
+      if (data?.candidates?.[0]?.content?.[0]?.text) {
+        return data.candidates[0].content[0].text;
+      }
+      if (data?.candidates?.[0]?.content?.parts?.[0]?.text) {
+        return data.candidates[0].content.parts[0].text;
+      }
+      // fallback to stringify debug info
+      console.warn('RaptorGemini unexpected response', data);
+      return "Signal received but response format unexpected. Check API or console for details.";
+    } catch (err) {
+      console.error('Raptor fetch error:', err);
+      return "Signal lost. Retry later.";
+    }
+  }
+
+  function raptorAddMessage(text, isUser = false) {
+    if (!chatBody) return;
+    const div = document.createElement('div');
+    div.className = 'raptor-msg ' + (isUser ? 'raptor-msg-user' : 'raptor-msg-ai');
+    // sanitize minimal: create text node to avoid HTML injection
+    div.appendChild(document.createTextNode(text));
+    chatBody.appendChild(div);
+    chatBody.scrollTop = chatBody.scrollHeight;
+  }
+
+  // toggle handlers
+  if (chatTrigger) chatTrigger.addEventListener('click', () => safeQuery(toggleRaptorChat));
+  if (closeBtn) closeBtn.addEventListener('click', () => safeQuery(toggleRaptorChat));
+
+  // form submit
+  if (chatForm) {
+    chatForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = (chatInput.value || '').trim();
+      if (!msg) return;
+      raptorAddMessage(msg, true);
+      chatInput.value = '';
+      // show small typing indicator
+      const typing = document.createElement('div');
+      typing.className = 'raptor-msg raptor-msg-ai';
+      typing.id = 'raptor-typing';
+      const tInner = document.createElement('div');
+      tInner.className = 'raptor-typing';
+      tInner.innerHTML = '<span class="raptor-dot"></span><span class="raptor-dot" style="animation-delay:0.15s"></span><span class="raptor-dot" style="animation-delay:0.3s"></span>';
+      typing.appendChild(tInner);
+      chatBody.appendChild(typing);
+      chatBody.scrollTop = chatBody.scrollHeight;
+
+      const aiMsg = await raptorFetchGeminiResponse(msg);
+      // remove typing
+      const tp = document.getElementById('raptor-typing');
+      if (tp) tp.remove();
+      raptorAddMessage(aiMsg, false);
+    });
+  }
+
+  // Accessibility: close chat on Escape
+  document.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape' && chatWindow && chatWindow.classList.contains('active')) {
+      safeQuery(toggleRaptorChat);
+    }
+  });
+
+  // ensure no errors if elements missing
+  // expose minimal debug on window only if not present to avoid overwriting existing properties
+  if (!window.__raptorChatReady) {
+    window.__raptorChatReady = true;
+    console.log('Raptor-AI chatbox loaded.');
+  }
+
+})();
+</script>
+<!-- END RAPTOR-AI CHATBOX -->
+</body>
+</html>
